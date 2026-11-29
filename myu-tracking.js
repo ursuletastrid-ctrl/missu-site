@@ -4,7 +4,7 @@
   // Public marketing pages only (ad landing pages included). Never add prediag.html
   // (health questions) or vip-suivi.html (client follow-up) to this list.
   const TRACKED_PAGES = [
-    '/', '/landing', '/landing.html', '/book', '/book.html',
+    '/', '/index.html', '/smp', '/smp.html', '/landing', '/landing.html', '/book', '/book.html',
     '/vip', '/vip.html', '/freckles', '/freckles.html',
     '/led', '/led.html', '/camouflage', '/camouflage.html'
   ];
