@@ -9,6 +9,6 @@ node tests/flowa-live.js                      # mode en ligne contre une API Sup
 node tests/booking-e2e.js                     # réservation en ligne de bout en bout (21)
 node tests/overflow.js                        # aucun débordement horizontal, 320 px, FR/EN (22)
 node tests/billing-test.js "$PWD/api"         # paiement Stripe désactivé / signatures / webhook (17)
-node tests/sqltest.mjs supabase-schema.sql    # schéma SQL dans PostgreSQL réel (PGlite) : RLS, réservations, garde-fous (27)
+node tests/sqltest.mjs supabase-schema.sql    # schéma SQL dans PostgreSQL réel (PGlite) : RLS, réservations, garde-fous (29)
 ```
 Les captures d'écran sont écrites dans `tests/shots/` (non versionné).

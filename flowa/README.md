@@ -72,7 +72,7 @@ Webhook Stripe : `https://<domaine>/api/billing/webhook` (événements `checkout
 
 ## Tests
 
-Voir `tests/README.md` : 153 tests automatisés (application, mode en ligne simulé, réservation, mobile 320 px,
+Voir `tests/README.md` : 155 tests automatisés (application, mode en ligne simulé, réservation, mobile 320 px,
 paiement, schéma SQL exécuté dans PostgreSQL).
 
 ## Feuille de route

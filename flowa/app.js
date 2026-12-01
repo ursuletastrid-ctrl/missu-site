@@ -578,7 +578,7 @@ function viewPlans() {
     return `<div class="row" style="cursor:default"><div class="main"><div class="t">${t("mod_" + k)} ${M.status === "soon" ? badge("pending", t("soon")) : ""} ${M.addon ? badge("done", t("addon")) : ""}</div><div class="s" style="white-space:normal">${t("mod_" + k + "_d")}</div><div class="lock">${t("included_in")} ${t("plan_" + M.plan)}+</div></div>
       ${M.status === "ready" ? (ok ? `<button class="pill ${on ? "on" : ""}" data-module="${k}">${on ? t("enabled") : t("enable")}</button>` : `<span class="lock">🔒 ${t("plan_" + M.plan)}</span>`) : ""}</div>`; }).join("");
   return head(BRAND, t("plans")) + `<div style="margin-bottom:14px">${status}</div>
-    ${!s || (s.status === "canceled" && !state.store.live) ? `<div class="toolbar"><button class="btn grad" data-action="trial">${t("start_trial")}</button></div>` : ""}
+    ${!state.store.live && (!s || s.status === "canceled") ? `<div class="toolbar"><button class="btn grad" data-action="trial">${t("start_trial")}</button></div>` : ""}
     <div class="grid plans">${["starter", "pro", "studio"].map(card).join("")}</div>
     <p class="notice" style="margin-top:14px">${t("payment_soon")}</p>
     ${s && s.status !== "canceled" ? `<div class="toolbar" style="margin-top:10px"><button class="btn danger" data-action="cancelsub">${t("cancel_sub")}</button></div>` : ""}

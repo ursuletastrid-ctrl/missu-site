@@ -18,14 +18,15 @@ await db.exec(`
   grant usage on schema auth to anon, authenticated, service_role;
   grant execute on all functions in schema auth to anon, authenticated, service_role;
 `);
+await db.exec(`grant usage on schema public to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on functions to anon, authenticated, service_role;`);
 await db.exec(schema);
 ok(true, "schéma exécuté sans erreur");
 await db.exec(schema);
 ok(true, "schéma ré-exécutable (idempotent)");
 // droits par défaut de Supabase
-await db.exec(`grant usage on schema public to anon, authenticated, service_role;
-  grant all on all tables in schema public to anon, authenticated, service_role;
-  grant execute on all functions in schema public to anon, authenticated, service_role;`);
+
 
 const U1 = "11111111-1111-1111-1111-111111111111", U2 = "22222222-2222-2222-2222-222222222222";
 await q(`insert into auth.users values ($1,'a@x.io'),($2,'b@x.io')`, [U1, U2]);
@@ -55,8 +56,8 @@ const upd = await as(U2, "authenticated", () => q(`update flowa_workspaces set n
 ok((await q(`select name from flowa_workspaces where id=$1`, [w1.id])).rows[0].name === "Studio Un", "RLS : impossible de modifier l'établissement d'un autre");
 
 // garde-fous abonnement
-await expectErr(() => as(U1, "authenticated", () => q(`update flowa_subscriptions set status='active' where workspace_id=$1`, [w1.id])), /réservé au système de paiement/, "auto-activation d'un abonnement payant bloquée");
-await expectErr(() => as(U1, "authenticated", () => q(`update flowa_subscriptions set trial_ends=current_date+365 where workspace_id=$1`, [w1.id])), /réservé/, "prolongation de l'essai bloquée");
+await expectErr(() => as(U1, "authenticated", () => q(`update flowa_subscriptions set status='active' where workspace_id=$1`, [w1.id])), /réservé au système de paiement|permission denied/, "auto-activation d'un abonnement payant bloquée");
+await expectErr(() => as(U1, "authenticated", () => q(`update flowa_subscriptions set trial_ends=current_date+365 where workspace_id=$1`, [w1.id])), /réservé|permission denied/, "prolongation de l'essai bloquée");
 await as(U1, "authenticated", () => q(`update flowa_subscriptions set plan='studio' where workspace_id=$1`, [w1.id]));
 ok((await q(`select plan from flowa_subscriptions where workspace_id=$1`, [w1.id])).rows[0].plan === "studio", "changement de formule autorisé pendant l'essai");
 await db.exec(`set request.jwt.claim.role='service_role'; set role service_role;`);
@@ -64,6 +65,9 @@ await q(`update flowa_subscriptions set status='active', provider='stripe' where
 await db.exec(`reset role; reset request.jwt.claim.role;`);
 ok((await q(`select status from flowa_subscriptions where workspace_id=$1`, [w1.id])).rows[0].status === "active", "le serveur (webhook, service_role) peut activer l'abonnement");
 
+await expectErr(() => as(U1, "authenticated", () => q(`insert into flowa_subscriptions(workspace_id,plan,status) values ($1,'studio','active')`, [w2.id])), /permission denied|row-level|réservé/, "création d'abonnement depuis le navigateur interdite");
+await expectErr(() => as(U1, "authenticated", () => q(`delete from flowa_subscriptions where workspace_id=$1`, [w1.id]).then((r) => { if (!r.affectedRows) throw new Error("permission denied (0 ligne)"); })), /permission denied/, "suppression d'abonnement depuis le navigateur interdite");
+await as(U1, "authenticated", () => q(`update flowa_subscriptions set status='canceled' where workspace_id=$1`, [w1.id])).catch(() => {});
 // réservation publique
 ok((await as(null, "anon", () => q(`select flowa_public_workspace('studio-un') j`))).rows[0].j === null, "page publique inactive tant que la réservation n'est pas activée");
 await as(U1, "authenticated", () => q(`update flowa_workspaces set booking_enabled=true where id=$1`, [w1.id]));
