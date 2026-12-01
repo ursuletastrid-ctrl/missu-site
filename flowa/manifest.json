@@ -1,9 +1,0 @@
-{
-  "name": "FLOWA — Let your business flow",
-  "short_name": "FLOWA",
-  "start_url": "/app",
-  "display": "standalone",
-  "background_color": "#121217",
-  "theme_color": "#4B2A9B",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
-}
