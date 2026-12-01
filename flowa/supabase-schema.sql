@@ -1,1 +1,255 @@
-LS0gRkxPV0Eg4oCUIHNjaMOpbWEgU3VwYWJhc2UgKHByb2pldCBkw6lkacOpIHh5dmhsYnJkcWV6ZXBteHlxYnVpKQotLSBTdXBhYmFzZSA+IFNRTCBFZGl0b3IgPiBjb2xsZXIgPiBSdW4uIFNhbnMgcmlzcXVlIMOgIHJlbGFuY2VyIChpZGVtcG90ZW50KS4KLS0gVGFibGVzIHByw6lmaXjDqWVzICJmbG93YV8iLiBBcmNoaXRlY3R1cmUgbXVsdGktw6l0YWJsaXNzZW1lbnRzIDogY2hhcXVlIHRhYmxlIG3DqXRpZXIKLS0gcG9ydGUgd29ya3NwYWNlX2lkIDsgbCdhY2PDqHMgZXN0IHLDqXNlcnbDqSBhdXggbWVtYnJlcyBkZSBsJ8OpdGFibGlzc2VtZW50IChSTFMpLgoKLS0gZ2VuX3JhbmRvbV91dWlkKCkgZXN0IGludMOpZ3LDqSDDoCBQb3N0Z3JlU1FMIDEzKyAoYXVjdW5lIGV4dGVuc2lvbiByZXF1aXNlKQoKLS0gw4l0YWJsaXNzZW1lbnRzIChlc3BhY2VzIGRlIHRyYXZhaWwpCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy5mbG93YV93b3Jrc3BhY2VzICgKICBpZCB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgb3duZXJfaWQgdXVpZCBub3QgbnVsbCBkZWZhdWx0IGF1dGgudWlkKCkgcmVmZXJlbmNlcyBhdXRoLnVzZXJzKGlkKSBvbiBkZWxldGUgY2FzY2FkZSwKICBuYW1lIHRleHQgbm90IG51bGwsCiAgc2VjdG9yIHRleHQgbm90IG51bGwgZGVmYXVsdCAnYmVhdXR5JwogICAgY2hlY2sgKHNlY3RvciBpbiAoJ2JlYXV0eScsJ3dlbGxuZXNzJywndGF0dG9vJywncG11JywnY29hY2hpbmcnLCdwaG90b2dyYXBoeScsJ2NvbnN1bHRpbmcnLCdzZXJ2aWNlcycsJ2Nvd29ya2luZycpKSwKICBjdXJyZW5jeSB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ0VVUicsCiAgbGFuZ3VhZ2UgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdmcicsCiAgbW9kdWxlcyB0ZXh0W10gbm90IG51bGwgZGVmYXVsdCBhcnJheVsnY29waWxvdCddLAogIHBpbG90IGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCBmYWxzZSwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKCi0tIE1lbWJyZXMgKHByw6lwYXJlIGxlIG11bHRpLWNvbGxhYm9yYXRldXJzIGRlIGxhIGZvcm11bGUgU3R1ZGlvKQpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMuZmxvd2FfbWVtYmVycyAoCiAgd29ya3NwYWNlX2lkIHV1aWQgbm90IG51bGwgcmVmZXJlbmNlcyBwdWJsaWMuZmxvd2Ffd29ya3NwYWNlcyhpZCkgb24gZGVsZXRlIGNhc2NhZGUsCiAgdXNlcl9pZCB1dWlkIG5vdCBudWxsIHJlZmVyZW5jZXMgYXV0aC51c2VycyhpZCkgb24gZGVsZXRlIGNhc2NhZGUsCiAgcm9sZSB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ293bmVyJyBjaGVjayAocm9sZSBpbiAoJ293bmVyJywnYWRtaW4nLCdzdGFmZicpKSwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCksCiAgcHJpbWFyeSBrZXkgKHdvcmtzcGFjZV9pZCwgdXNlcl9pZCkKKTsKCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5mbG93YV9pc19tZW1iZXIod3MgdXVpZCkgcmV0dXJucyBib29sZWFuCmxhbmd1YWdlIHNxbCBzdGFibGUgc2VjdXJpdHkgZGVmaW5lciBzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKICBzZWxlY3QgZXhpc3RzIChzZWxlY3QgMSBmcm9tIHB1YmxpYy5mbG93YV9tZW1iZXJzIG0gd2hlcmUgbS53b3Jrc3BhY2VfaWQgPSB3cyBhbmQgbS51c2VyX2lkID0gYXV0aC51aWQoKSk7CiQkOwoKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLmZsb3dhX2NsaWVudHMgKAogIGlkIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICB3b3Jrc3BhY2VfaWQgdXVpZCBub3QgbnVsbCByZWZlcmVuY2VzIHB1YmxpYy5mbG93YV93b3Jrc3BhY2VzKGlkKSBvbiBkZWxldGUgY2FzY2FkZSwKICBmaXJzdF9uYW1lIHRleHQgbm90IG51bGwsIGxhc3RfbmFtZSB0ZXh0LCBwaG9uZSB0ZXh0LCBlbWFpbCB0ZXh0LCBiaXJ0aGRheSBkYXRlLCBub3RlcyB0ZXh0LAogIGV4dHJhIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIsICAgLS0gY2hhbXBzIGRlcyBtb2R1bGVzIG3DqXRpZXJzIChQTVUvU01QIDogcGVhdSwgY29udHJlLWluZGljYXRpb25zLCBjb25zZW50ZW1lbnTigKYpCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMuZmxvd2Ffc2VydmljZXMgKAogIGlkIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICB3b3Jrc3BhY2VfaWQgdXVpZCBub3QgbnVsbCByZWZlcmVuY2VzIHB1YmxpYy5mbG93YV93b3Jrc3BhY2VzKGlkKSBvbiBkZWxldGUgY2FzY2FkZSwKICBuYW1lIHRleHQgbm90IG51bGwsIGNhdGVnb3J5IHRleHQsCiAgZHVyYXRpb25fbWluIGludGVnZXIgbm90IG51bGwgZGVmYXVsdCA2MCBjaGVjayAoZHVyYXRpb25fbWluID4gMCksCiAgcHJpY2UgbnVtZXJpYygxMiwyKSBub3QgbnVsbCBkZWZhdWx0IDAgY2hlY2sgKHByaWNlID49IDApLAogIGRlcG9zaXQgbnVtZXJpYygxMiwyKSBub3QgbnVsbCBkZWZhdWx0IDAgY2hlY2sgKGRlcG9zaXQgPj0gMCksCiAgYWN0aXZlIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCB0cnVlLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwoKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLmZsb3dhX2FwcG9pbnRtZW50cyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIHdvcmtzcGFjZV9pZCB1dWlkIG5vdCBudWxsIHJlZmVyZW5jZXMgcHVibGljLmZsb3dhX3dvcmtzcGFjZXMoaWQpIG9uIGRlbGV0ZSBjYXNjYWRlLAogIGNsaWVudF9pZCB1dWlkIHJlZmVyZW5jZXMgcHVibGljLmZsb3dhX2NsaWVudHMoaWQpIG9uIGRlbGV0ZSBzZXQgbnVsbCwKICBzZXJ2aWNlX2lkIHV1aWQgcmVmZXJlbmNlcyBwdWJsaWMuZmxvd2Ffc2VydmljZXMoaWQpIG9uIGRlbGV0ZSBzZXQgbnVsbCwKICBzdGFydHNfYXQgdGltZXN0YW1wdHogbm90IG51bGwsCiAgZHVyYXRpb25fbWluIGludGVnZXIgbm90IG51bGwgZGVmYXVsdCA2MCBjaGVjayAoZHVyYXRpb25fbWluID4gMCksCiAgcHJpY2UgbnVtZXJpYygxMiwyKSBub3QgbnVsbCBkZWZhdWx0IDAsCiAgZGVwb3NpdF9yZXF1aXJlZCBudW1lcmljKDEyLDIpIG5vdCBudWxsIGRlZmF1bHQgMCwKICBzdGF0dXMgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdwZW5kaW5nJyBjaGVjayAoc3RhdHVzIGluICgncGVuZGluZycsJ2NvbmZpcm1lZCcsJ2RvbmUnLCdjYW5jZWxsZWQnLCdub19zaG93JykpLAogIG5vdGVzIHRleHQsCiAgZXh0cmEganNvbmIgbm90IG51bGwgZGVmYXVsdCAne30nOjpqc29uYiwgICAtLSBQTVUvU01QIDogdGVjaG5pcXVlLCBwaWdtZW50cywgYWlndWlsbGUsIGRhdGUgZGUgcmV0b3VjaGXigKYKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKY3JlYXRlIGluZGV4IGlmIG5vdCBleGlzdHMgZmxvd2FfYXBwb2ludG1lbnRzX3dzX3N0YXJ0IG9uIHB1YmxpYy5mbG93YV9hcHBvaW50bWVudHMod29ya3NwYWNlX2lkLCBzdGFydHNfYXQpOwoKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLmZsb3dhX2RlcG9zaXRzICgKICBpZCB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgd29ya3NwYWNlX2lkIHV1aWQgbm90IG51bGwgcmVmZXJlbmNlcyBwdWJsaWMuZmxvd2Ffd29ya3NwYWNlcyhpZCkgb24gZGVsZXRlIGNhc2NhZGUsCiAgYXBwb2ludG1lbnRfaWQgdXVpZCByZWZlcmVuY2VzIHB1YmxpYy5mbG93YV9hcHBvaW50bWVudHMoaWQpIG9uIGRlbGV0ZSBzZXQgbnVsbCwKICBjbGllbnRfaWQgdXVpZCByZWZlcmVuY2VzIHB1YmxpYy5mbG93YV9jbGllbnRzKGlkKSBvbiBkZWxldGUgc2V0IG51bGwsCiAgYW1vdW50IG51bWVyaWMoMTIsMikgbm90IG51bGwgY2hlY2sgKGFtb3VudCA+PSAwKSwKICBtZXRob2QgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdjYXJkJyBjaGVjayAobWV0aG9kIGluICgnY2FzaCcsJ2NhcmQnLCd0cmFuc2ZlcicsJ29ubGluZScsJ290aGVyJykpLAogIHN0YXR1cyB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ3BlbmRpbmcnIGNoZWNrIChzdGF0dXMgaW4gKCdwZW5kaW5nJywncGFpZCcsJ3JlZnVuZGVkJykpLAogIHBhaWRfb24gZGF0ZSwgbm90ZSB0ZXh0LAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwoKLS0gQWJvbm5lbWVudHMgOiBTdGFydGVyIDE5IOKCrCwgUHJvIDQ5IOKCrCwgU3R1ZGlvIDg5IOKCrCAvIG1vaXMsIGVzc2FpIDE0IGpvdXJzLCBvcHRpb25zIChhZGRvbnMpCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy5mbG93YV9zdWJzY3JpcHRpb25zICgKICBpZCB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgd29ya3NwYWNlX2lkIHV1aWQgbm90IG51bGwgdW5pcXVlIHJlZmVyZW5jZXMgcHVibGljLmZsb3dhX3dvcmtzcGFjZXMoaWQpIG9uIGRlbGV0ZSBjYXNjYWRlLAogIHBsYW4gdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdwcm8nIGNoZWNrIChwbGFuIGluICgnc3RhcnRlcicsJ3BybycsJ3N0dWRpbycpKSwKICBzdGF0dXMgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICd0cmlhbCcgY2hlY2sgKHN0YXR1cyBpbiAoJ3RyaWFsJywnYWN0aXZlJywncGFzdF9kdWUnLCdjYW5jZWxlZCcpKSwKICB0cmlhbF9lbmRzIGRhdGUsCiAgY3VycmVudF9wZXJpb2RfZW5kIGRhdGUsCiAgYWRkb25zIHRleHRbXSBub3QgbnVsbCBkZWZhdWx0ICd7fScsCiAgcHJvdmlkZXIgdGV4dCwgcHJvdmlkZXJfcmVmIHRleHQsICAgLS0gcmVuc2VpZ27DqXMgdW5pcXVlbWVudCBwYXIgbGUgd2ViaG9vayBkdSBwcmVzdGF0YWlyZSBkZSBwYWllbWVudAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwoKLS0gUkxTCmFsdGVyIHRhYmxlIHB1YmxpYy5mbG93YV93b3Jrc3BhY2VzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CmFsdGVyIHRhYmxlIHB1YmxpYy5mbG93YV9tZW1iZXJzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CmRyb3AgcG9saWN5IGlmIGV4aXN0cyBmbG93YV93c19zZWxlY3Qgb24gcHVibGljLmZsb3dhX3dvcmtzcGFjZXM7CmNyZWF0ZSBwb2xpY3kgZmxvd2Ffd3Nfc2VsZWN0IG9uIHB1YmxpYy5mbG93YV93b3Jrc3BhY2VzIGZvciBzZWxlY3QgdG8gYXV0aGVudGljYXRlZCB1c2luZyAocHVibGljLmZsb3dhX2lzX21lbWJlcihpZCkpOwpkcm9wIHBvbGljeSBpZiBleGlzdHMgZmxvd2Ffd3NfdXBkYXRlIG9uIHB1YmxpYy5mbG93YV93b3Jrc3BhY2VzOwpjcmVhdGUgcG9saWN5IGZsb3dhX3dzX3VwZGF0ZSBvbiBwdWJsaWMuZmxvd2Ffd29ya3NwYWNlcyBmb3IgdXBkYXRlIHRvIGF1dGhlbnRpY2F0ZWQgdXNpbmcgKHB1YmxpYy5mbG93YV9pc19tZW1iZXIoaWQpKSB3aXRoIGNoZWNrIChwdWJsaWMuZmxvd2FfaXNfbWVtYmVyKGlkKSk7CmRyb3AgcG9saWN5IGlmIGV4aXN0cyBmbG93YV9tZW1iZXJzX3NlbGVjdCBvbiBwdWJsaWMuZmxvd2FfbWVtYmVyczsKY3JlYXRlIHBvbGljeSBmbG93YV9tZW1iZXJzX3NlbGVjdCBvbiBwdWJsaWMuZmxvd2FfbWVtYmVycyBmb3Igc2VsZWN0IHRvIGF1dGhlbnRpY2F0ZWQgdXNpbmcgKHB1YmxpYy5mbG93YV9pc19tZW1iZXIod29ya3NwYWNlX2lkKSk7CgpkbyAkJApkZWNsYXJlIHQgdGV4dDsKYmVnaW4KICBmb3JlYWNoIHQgaW4gYXJyYXkgYXJyYXlbJ2Zsb3dhX2NsaWVudHMnLCdmbG93YV9zZXJ2aWNlcycsJ2Zsb3dhX2FwcG9pbnRtZW50cycsJ2Zsb3dhX2RlcG9zaXRzJ10KICBsb29wCiAgICBleGVjdXRlIGZvcm1hdCgnYWx0ZXIgdGFibGUgcHVibGljLiVJIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHknLCB0KTsKICAgIGV4ZWN1dGUgZm9ybWF0KCdkcm9wIHBvbGljeSBpZiBleGlzdHMgIiVzX21lbWJlciIgb24gcHVibGljLiVJJywgdCwgdCk7CiAgICBleGVjdXRlIGZvcm1hdCgnY3JlYXRlIHBvbGljeSAiJXNfbWVtYmVyIiBvbiBwdWJsaWMuJUkgZm9yIGFsbCB0byBhdXRoZW50aWNhdGVkIHVzaW5nIChwdWJsaWMuZmxvd2FfaXNfbWVtYmVyKHdvcmtzcGFjZV9pZCkpIHdpdGggY2hlY2sgKHB1YmxpYy5mbG93YV9pc19tZW1iZXIod29ya3NwYWNlX2lkKSknLCB0LCB0KTsKICBlbmQgbG9vcDsKZW5kICQkOwoKLS0gTGVzIG1lbWJyZXMgcGV1dmVudCBsaXJlIGwnYWJvbm5lbWVudC4gU2V1bCBsZSBwcm9wcmnDqXRhaXJlIHBldXQgbW9kaWZpZXIKLS0gbGVzIGRldXggY2hhbXBzIHV0aWxpc8OpcyBwYXIgbCdpbnRlcmZhY2UsIHNvdXMgcsOpc2VydmUgZHUgdHJpZ2dlciBjaS1kZXNzb3VzLgphbHRlciB0YWJsZSBwdWJsaWMuZmxvd2Ffc3Vic2NyaXB0aW9ucyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5Owpkcm9wIHBvbGljeSBpZiBleGlzdHMgZmxvd2Ffc3Vic2NyaXB0aW9uc19tZW1iZXIgb24gcHVibGljLmZsb3dhX3N1YnNjcmlwdGlvbnM7CmRyb3AgcG9saWN5IGlmIGV4aXN0cyBmbG93YV9zdWJzY3JpcHRpb25zX3JlYWQgb24gcHVibGljLmZsb3dhX3N1YnNjcmlwdGlvbnM7CmNyZWF0ZSBwb2xpY3kgZmxvd2Ffc3Vic2NyaXB0aW9uc19yZWFkIG9uIHB1YmxpYy5mbG93YV9zdWJzY3JpcHRpb25zCiAgZm9yIHNlbGVjdCB0byBhdXRoZW50aWNhdGVkIHVzaW5nIChwdWJsaWMuZmxvd2FfaXNfbWVtYmVyKHdvcmtzcGFjZV9pZCkpOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzIGZsb3dhX3N1YnNjcmlwdGlvbnNfb3duZXJfdXBkYXRlIG9uIHB1YmxpYy5mbG93YV9zdWJzY3JpcHRpb25zOwpjcmVhdGUgcG9saWN5IGZsb3dhX3N1YnNjcmlwdGlvbnNfb3duZXJfdXBkYXRlIG9uIHB1YmxpYy5mbG93YV9zdWJzY3JpcHRpb25zCiAgZm9yIHVwZGF0ZSB0byBhdXRoZW50aWNhdGVkCiAgdXNpbmcgKGV4aXN0cyAoCiAgICBzZWxlY3QgMSBmcm9tIHB1YmxpYy5mbG93YV9tZW1iZXJzIG0KICAgIHdoZXJlIG0ud29ya3NwYWNlX2lkID0gZmxvd2Ffc3Vic2NyaXB0aW9ucy53b3Jrc3BhY2VfaWQKICAgICAgYW5kIG0udXNlcl9pZCA9IGF1dGgudWlkKCkgYW5kIG0ucm9sZSA9ICdvd25lcicKICApKQogIHdpdGggY2hlY2sgKGV4aXN0cyAoCiAgICBzZWxlY3QgMSBmcm9tIHB1YmxpYy5mbG93YV9tZW1iZXJzIG0KICAgIHdoZXJlIG0ud29ya3NwYWNlX2lkID0gZmxvd2Ffc3Vic2NyaXB0aW9ucy53b3Jrc3BhY2VfaWQKICAgICAgYW5kIG0udXNlcl9pZCA9IGF1dGgudWlkKCkgYW5kIG0ucm9sZSA9ICdvd25lcicKICApKTsKCnJldm9rZSBpbnNlcnQsIHVwZGF0ZSwgZGVsZXRlLCB0cnVuY2F0ZSBvbiBwdWJsaWMuZmxvd2Ffc3Vic2NyaXB0aW9ucwogIGZyb20gcHVibGljLCBhbm9uLCBhdXRoZW50aWNhdGVkOwpncmFudCBzZWxlY3Qgb24gcHVibGljLmZsb3dhX3N1YnNjcmlwdGlvbnMgdG8gYXV0aGVudGljYXRlZDsKZ3JhbnQgdXBkYXRlIChwbGFuLCBzdGF0dXMpIG9uIHB1YmxpYy5mbG93YV9zdWJzY3JpcHRpb25zIHRvIGF1dGhlbnRpY2F0ZWQ7CmdyYW50IHNlbGVjdCwgaW5zZXJ0LCB1cGRhdGUsIGRlbGV0ZSBvbiBwdWJsaWMuZmxvd2Ffc3Vic2NyaXB0aW9ucyB0byBzZXJ2aWNlX3JvbGU7CgotLSBSw6lzZXJ2YXRpb24gZW4gbGlnbmUgOiBjb2xvbm5lcyBkZSBsJ8OpdGFibGlzc2VtZW50CmFsdGVyIHRhYmxlIHB1YmxpYy5mbG93YV93b3Jrc3BhY2VzIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyB0aW1lem9uZSB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ0V1cm9wZS9QYXJpcyc7CmFsdGVyIHRhYmxlIHB1YmxpYy5mbG93YV93b3Jrc3BhY2VzIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyBzbHVnIHRleHQ7CmFsdGVyIHRhYmxlIHB1YmxpYy5mbG93YV93b3Jrc3BhY2VzIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyBib29raW5nX2VuYWJsZWQgYm9vbGVhbiBub3QgbnVsbCBkZWZhdWx0IGZhbHNlOwphbHRlciB0YWJsZSBwdWJsaWMuZmxvd2Ffd29ya3NwYWNlcyBhZGQgY29sdW1uIGlmIG5vdCBleGlzdHMgYm9va2luZ19ub3RlIHRleHQ7CmFsdGVyIHRhYmxlIHB1YmxpYy5mbG93YV93b3Jrc3BhY2VzIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyBob3VycyBqc29uYiBub3QgbnVsbCBkZWZhdWx0CiAgJ3siMSI6W1siMDk6MDAiLCIxODowMCJdXSwiMiI6W1siMDk6MDAiLCIxODowMCJdXSwiMyI6W1siMDk6MDAiLCIxODowMCJdXSwiNCI6W1siMDk6MDAiLCIxODowMCJdXSwiNSI6W1siMDk6MDAiLCIxODowMCJdXSwiNiI6W1siMDk6MDAiLCIxMzowMCJdXSwiMCI6W119Jzo6anNvbmI7CmNyZWF0ZSB1bmlxdWUgaW5kZXggaWYgbm90IGV4aXN0cyBmbG93YV93b3Jrc3BhY2VzX3NsdWcgb24gcHVibGljLmZsb3dhX3dvcmtzcGFjZXMobG93ZXIoc2x1ZykpOwoKLS0gQ3LDqWF0aW9uIGQndW4gw6l0YWJsaXNzZW1lbnQgKyBtZW1icmUgcHJvcHJpw6l0YWlyZSArIGVzc2FpIDE0IGpvdXJzIChlbiB1bmUgdHJhbnNhY3Rpb24pCmRyb3AgZnVuY3Rpb24gaWYgZXhpc3RzIHB1YmxpYy5mbG93YV9jcmVhdGVfd29ya3NwYWNlKHRleHQsdGV4dCx0ZXh0LHRleHQsdGV4dFtdKTsKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmZsb3dhX2NyZWF0ZV93b3Jrc3BhY2UocF9uYW1lIHRleHQsIHBfc2VjdG9yIHRleHQsIHBfY3VycmVuY3kgdGV4dCwgcF9sYW5ndWFnZSB0ZXh0LAogIHBfbW9kdWxlcyB0ZXh0W10sIHBfdGltZXpvbmUgdGV4dCBkZWZhdWx0ICdFdXJvcGUvUGFyaXMnLCBwX3NsdWcgdGV4dCBkZWZhdWx0IG51bGwpCnJldHVybnMgcHVibGljLmZsb3dhX3dvcmtzcGFjZXMgbGFuZ3VhZ2UgcGxwZ3NxbCBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJApkZWNsYXJlIHcgcHVibGljLmZsb3dhX3dvcmtzcGFjZXM7CmJlZ2luCiAgaWYgYXV0aC51aWQoKSBpcyBudWxsIHRoZW4gcmFpc2UgZXhjZXB0aW9uICdub3QgYXV0aGVudGljYXRlZCc7IGVuZCBpZjsKICBpbnNlcnQgaW50byBwdWJsaWMuZmxvd2Ffd29ya3NwYWNlcyhvd25lcl9pZCwgbmFtZSwgc2VjdG9yLCBjdXJyZW5jeSwgbGFuZ3VhZ2UsIG1vZHVsZXMsIHRpbWV6b25lLCBzbHVnKQogICAgdmFsdWVzIChhdXRoLnVpZCgpLCBwX25hbWUsIGNvYWxlc2NlKHBfc2VjdG9yLCdiZWF1dHknKSwgY29hbGVzY2UocF9jdXJyZW5jeSwnRVVSJyksIGNvYWxlc2NlKHBfbGFuZ3VhZ2UsJ2ZyJyksCiAgICAgICAgICAgIGNvYWxlc2NlKHBfbW9kdWxlcywgYXJyYXlbJ2NvcGlsb3QnXSksIGNvYWxlc2NlKHBfdGltZXpvbmUsJ0V1cm9wZS9QYXJpcycpLCBudWxsaWYobG93ZXIocF9zbHVnKSwnJykpCiAgICByZXR1cm5pbmcgKiBpbnRvIHc7CiAgaW5zZXJ0IGludG8gcHVibGljLmZsb3dhX21lbWJlcnMod29ya3NwYWNlX2lkLCB1c2VyX2lkLCByb2xlKSB2YWx1ZXMgKHcuaWQsIGF1dGgudWlkKCksICdvd25lcicpOwogIGluc2VydCBpbnRvIHB1YmxpYy5mbG93YV9zdWJzY3JpcHRpb25zKHdvcmtzcGFjZV9pZCwgcGxhbiwgc3RhdHVzLCB0cmlhbF9lbmRzKSB2YWx1ZXMgKHcuaWQsICdwcm8nLCAndHJpYWwnLCBjdXJyZW50X2RhdGUgKyAxNCk7CiAgcmV0dXJuIHc7CmVuZCAkJDsKZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMuZmxvd2FfY3JlYXRlX3dvcmtzcGFjZSh0ZXh0LHRleHQsdGV4dCx0ZXh0LHRleHRbXSx0ZXh0LHRleHQpIHRvIGF1dGhlbnRpY2F0ZWQ7CgotLSBQYWdlIHB1YmxpcXVlIDogaW5mb3JtYXRpb25zIG1pbmltYWxlcyAoamFtYWlzIGxlcyBub21zIGRlcyBjbGllbnRzLCBzZXVsZW1lbnQgbGVzIGNyw6luZWF1eCBvY2N1cMOpcykKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmZsb3dhX3B1YmxpY193b3Jrc3BhY2UocF9zbHVnIHRleHQpIHJldHVybnMganNvbgpsYW5ndWFnZSBzcWwgc3RhYmxlIHNlY3VyaXR5IGRlZmluZXIgc2V0IHNlYXJjaF9wYXRoID0gcHVibGljIGFzICQkCiAgc2VsZWN0IGpzb25fYnVpbGRfb2JqZWN0KAogICAgJ25hbWUnLCB3Lm5hbWUsICdjdXJyZW5jeScsIHcuY3VycmVuY3ksICdsYW5ndWFnZScsIHcubGFuZ3VhZ2UsICd0aW1lem9uZScsIHcudGltZXpvbmUsCiAgICAnaG91cnMnLCB3LmhvdXJzLCAnYm9va2luZ19ub3RlJywgdy5ib29raW5nX25vdGUsCiAgICAnc2VydmljZXMnLCBjb2FsZXNjZSgoc2VsZWN0IGpzb25fYWdnKGpzb25fYnVpbGRfb2JqZWN0KCdpZCcsIHMuaWQsICduYW1lJywgcy5uYW1lLCAnY2F0ZWdvcnknLCBzLmNhdGVnb3J5LAogICAgICAgICdkdXJhdGlvbl9taW4nLCBzLmR1cmF0aW9uX21pbiwgJ3ByaWNlJywgcy5wcmljZSwgJ2RlcG9zaXQnLCBzLmRlcG9zaXQpIG9yZGVyIGJ5IHMuY2F0ZWdvcnksIHMubmFtZSkKICAgICAgZnJvbSBwdWJsaWMuZmxvd2Ffc2VydmljZXMgcyB3aGVyZSBzLndvcmtzcGFjZV9pZCA9IHcuaWQgYW5kIHMuYWN0aXZlKSwgJ1tdJzo6anNvbiksCiAgICAnYnVzeScsIGNvYWxlc2NlKChzZWxlY3QganNvbl9hZ2coanNvbl9idWlsZF9vYmplY3QoJ3N0YXJ0c19hdCcsIGEuc3RhcnRzX2F0LCAnZHVyYXRpb25fbWluJywgYS5kdXJhdGlvbl9taW4pKQogICAgICBmcm9tIHB1YmxpYy5mbG93YV9hcHBvaW50bWVudHMgYSB3aGVyZSBhLndvcmtzcGFjZV9pZCA9IHcuaWQgYW5kIGEuc3RhdHVzIGluICgncGVuZGluZycsJ2NvbmZpcm1lZCcpCiAgICAgICAgYW5kIGEuc3RhcnRzX2F0ID4gbm93KCkgLSBpbnRlcnZhbCAnMSBkYXknIGFuZCBhLnN0YXJ0c19hdCA8IG5vdygpICsgaW50ZXJ2YWwgJzYwIGRheXMnKSwgJ1tdJzo6anNvbikpCiAgZnJvbSBwdWJsaWMuZmxvd2Ffd29ya3NwYWNlcyB3CiAgd2hlcmUgbG93ZXIody5zbHVnKSA9IGxvd2VyKHBfc2x1ZykgYW5kIHcuYm9va2luZ19lbmFibGVkIGFuZCAnYm9va2luZycgPSBhbnkody5tb2R1bGVzKTsKJCQ7CgotLSBEZW1hbmRlIGRlIHLDqXNlcnZhdGlvbiBwdWJsaXF1ZSA6IHJldsOpcmlmaWUgdG91dCBjw7R0w6kgc2VydmV1cgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMuZmxvd2FfcHVibGljX2Jvb2socF9zbHVnIHRleHQsIHBfc2VydmljZV9pZCB1dWlkLCBwX3N0YXJ0c19hdCB0aW1lc3RhbXB0eiwKICBwX2ZpcnN0X25hbWUgdGV4dCwgcF9sYXN0X25hbWUgdGV4dCwgcF9waG9uZSB0ZXh0LCBwX2VtYWlsIHRleHQsIHBfbm90ZSB0ZXh0KSByZXR1cm5zIGpzb24KbGFuZ3VhZ2UgcGxwZ3NxbCBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJApkZWNsYXJlIHcgcHVibGljLmZsb3dhX3dvcmtzcGFjZXM7IHMgcHVibGljLmZsb3dhX3NlcnZpY2VzOyBjX2lkIHV1aWQ7IGFfaWQgdXVpZDsKICAgICAgICBsb2MgdGltZXN0YW1wOyBkb3cgdGV4dDsgdF9zdGFydCB0aW1lOyB0X2VuZCB0aW1lOyBvayBib29sZWFuIDo9IGZhbHNlOyByIGpzb25iOwpiZWdpbgogIHNlbGVjdCAqIGludG8gdyBmcm9tIHB1YmxpYy5mbG93YV93b3Jrc3BhY2VzIHdoZXJlIGxvd2VyKHNsdWcpID0gbG93ZXIocF9zbHVnKSBhbmQgYm9va2luZ19lbmFibGVkIGFuZCAnYm9va2luZycgPSBhbnkobW9kdWxlcyk7CiAgaWYgbm90IGZvdW5kIHRoZW4gcmFpc2UgZXhjZXB0aW9uICdib29raW5nX3VuYXZhaWxhYmxlJzsgZW5kIGlmOwogIHNlbGVjdCAqIGludG8gcyBmcm9tIHB1YmxpYy5mbG93YV9zZXJ2aWNlcyB3aGVyZSBpZCA9IHBfc2VydmljZV9pZCBhbmQgd29ya3NwYWNlX2lkID0gdy5pZCBhbmQgYWN0aXZlOwogIGlmIG5vdCBmb3VuZCB0aGVuIHJhaXNlIGV4Y2VwdGlvbiAnc2VydmljZV91bmF2YWlsYWJsZSc7IGVuZCBpZjsKICBpZiBjb2FsZXNjZSh0cmltKHBfZmlyc3RfbmFtZSksJycpID0gJycgb3IgY29hbGVzY2UodHJpbShwX3Bob25lKSwnJykgPSAnJyB0aGVuIHJhaXNlIGV4Y2VwdGlvbiAnbWlzc2luZ19maWVsZHMnOyBlbmQgaWY7CiAgaWYgbGVuZ3RoKHBfZmlyc3RfbmFtZSkgPiA4MCBvciBsZW5ndGgoY29hbGVzY2UocF9sYXN0X25hbWUsJycpKSA+IDgwIG9yIGxlbmd0aChwX3Bob25lKSA+IDQwCiAgICAgb3IgbGVuZ3RoKGNvYWxlc2NlKHBfZW1haWwsJycpKSA+IDEyMCBvciBsZW5ndGgoY29hbGVzY2UocF9ub3RlLCcnKSkgPiAxMDAwIHRoZW4gcmFpc2UgZXhjZXB0aW9uICd0b29fbG9uZyc7IGVuZCBpZjsKICBpZiBwX3N0YXJ0c19hdCA8IG5vdygpICsgaW50ZXJ2YWwgJzIgaG91cnMnIG9yIHBfc3RhcnRzX2F0ID4gbm93KCkgKyBpbnRlcnZhbCAnOTAgZGF5cycgdGhlbiByYWlzZSBleGNlcHRpb24gJ291dF9vZl9yYW5nZSc7IGVuZCBpZjsKICAtLSBob3JhaXJlcyBkJ291dmVydHVyZSwgZGFucyBsZSBmdXNlYXUgZGUgbCfDqXRhYmxpc3NlbWVudAogIGxvYyA6PSBwX3N0YXJ0c19hdCBhdCB0aW1lIHpvbmUgdy50aW1lem9uZTsgZG93IDo9IGV4dHJhY3QoZG93IGZyb20gbG9jKTo6aW50Ojp0ZXh0OwogIGZvciByIGluIHNlbGVjdCAqIGZyb20ganNvbmJfYXJyYXlfZWxlbWVudHMoY29hbGVzY2Uody5ob3VycyAtPiBkb3csICdbXSc6Ompzb25iKSkgbG9vcAogICAgdF9zdGFydCA6PSAociAtPj4gMCk6OnRpbWU7IHRfZW5kIDo9IChyIC0+PiAxKTo6dGltZTsKICAgIGlmIGxvYzo6dGltZSA+PSB0X3N0YXJ0IGFuZCAobG9jICsgbWFrZV9pbnRlcnZhbChtaW5zID0+IHMuZHVyYXRpb25fbWluKSk6OnRpbWUgPD0gdF9lbmQKICAgICAgIGFuZCAobG9jICsgbWFrZV9pbnRlcnZhbChtaW5zID0+IHMuZHVyYXRpb25fbWluKSk6OmRhdGUgPSBsb2M6OmRhdGUgdGhlbiBvayA6PSB0cnVlOyBlbmQgaWY7CiAgZW5kIGxvb3A7CiAgaWYgbm90IG9rIHRoZW4gcmFpc2UgZXhjZXB0aW9uICdjbG9zZWQnOyBlbmQgaWY7CiAgLS0gY2hldmF1Y2hlbWVudAogIHBlcmZvcm0gMSBmcm9tIHB1YmxpYy5mbG93YV9hcHBvaW50bWVudHMgYSB3aGVyZSBhLndvcmtzcGFjZV9pZCA9IHcuaWQgYW5kIGEuc3RhdHVzIGluICgncGVuZGluZycsJ2NvbmZpcm1lZCcpCiAgICBhbmQgdHN0enJhbmdlKGEuc3RhcnRzX2F0LCBhLnN0YXJ0c19hdCArIG1ha2VfaW50ZXJ2YWwobWlucyA9PiBhLmR1cmF0aW9uX21pbikpICYmCiAgICAgICAgdHN0enJhbmdlKHBfc3RhcnRzX2F0LCBwX3N0YXJ0c19hdCArIG1ha2VfaW50ZXJ2YWwobWlucyA9PiBzLmR1cmF0aW9uX21pbikpOwogIGlmIGZvdW5kIHRoZW4gcmFpc2UgZXhjZXB0aW9uICdzbG90X3Rha2VuJzsgZW5kIGlmOwogIC0tIGFudGktYWJ1cyA6IDMgZGVtYW5kZXMgZW4gbGlnbmUgZW4gYXR0ZW50ZSBtYXhpbXVtIHBhciB0w6lsw6lwaG9uZQogIGlmIChzZWxlY3QgY291bnQoKikgZnJvbSBwdWJsaWMuZmxvd2FfYXBwb2ludG1lbnRzIGEgam9pbiBwdWJsaWMuZmxvd2FfY2xpZW50cyBjIG9uIGMuaWQgPSBhLmNsaWVudF9pZAogICAgICB3aGVyZSBhLndvcmtzcGFjZV9pZCA9IHcuaWQgYW5kIGMucGhvbmUgPSBwX3Bob25lIGFuZCBhLnN0YXR1cyA9ICdwZW5kaW5nJyBhbmQgYS5leHRyYSAtPj4gJ3NvdXJjZScgPSAnb25saW5lJwogICAgICAgIGFuZCBhLnN0YXJ0c19hdCA+IG5vdygpKSA+PSAzIHRoZW4gcmFpc2UgZXhjZXB0aW9uICd0b29fbWFueV9yZXF1ZXN0cyc7IGVuZCBpZjsKICBzZWxlY3QgaWQgaW50byBjX2lkIGZyb20gcHVibGljLmZsb3dhX2NsaWVudHMgd2hlcmUgd29ya3NwYWNlX2lkID0gdy5pZAogICAgYW5kIChwaG9uZSA9IHBfcGhvbmUgb3IgKHBfZW1haWwgaXMgbm90IG51bGwgYW5kIGxvd2VyKGVtYWlsKSA9IGxvd2VyKHBfZW1haWwpKSkgb3JkZXIgYnkgY3JlYXRlZF9hdCBsaW1pdCAxOwogIGlmIGNfaWQgaXMgbnVsbCB0aGVuCiAgICBpbnNlcnQgaW50byBwdWJsaWMuZmxvd2FfY2xpZW50cyh3b3Jrc3BhY2VfaWQsIGZpcnN0X25hbWUsIGxhc3RfbmFtZSwgcGhvbmUsIGVtYWlsLCBleHRyYSkKICAgICAgdmFsdWVzICh3LmlkLCB0cmltKHBfZmlyc3RfbmFtZSksIG51bGxpZih0cmltKHBfbGFzdF9uYW1lKSwnJyksIHRyaW0ocF9waG9uZSksIG51bGxpZih0cmltKHBfZW1haWwpLCcnKSwgJ3sic291cmNlIjoib25saW5lIn0nKQogICAgICByZXR1cm5pbmcgaWQgaW50byBjX2lkOwogIGVuZCBpZjsKICBpbnNlcnQgaW50byBwdWJsaWMuZmxvd2FfYXBwb2ludG1lbnRzKHdvcmtzcGFjZV9pZCwgY2xpZW50X2lkLCBzZXJ2aWNlX2lkLCBzdGFydHNfYXQsIGR1cmF0aW9uX21pbiwgcHJpY2UsIGRlcG9zaXRfcmVxdWlyZWQsIHN0YXR1cywgbm90ZXMsIGV4dHJhKQogICAgdmFsdWVzICh3LmlkLCBjX2lkLCBzLmlkLCBwX3N0YXJ0c19hdCwgcy5kdXJhdGlvbl9taW4sIHMucHJpY2UsIHMuZGVwb3NpdCwgJ3BlbmRpbmcnLCBudWxsaWYodHJpbShwX25vdGUpLCcnKSwgJ3sic291cmNlIjoib25saW5lIn0nKQogICAgcmV0dXJuaW5nIGlkIGludG8gYV9pZDsKICByZXR1cm4ganNvbl9idWlsZF9vYmplY3QoJ29rJywgdHJ1ZSwgJ2FwcG9pbnRtZW50X2lkJywgYV9pZCk7CmVuZCAkJDsKZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMuZmxvd2FfcHVibGljX3dvcmtzcGFjZSh0ZXh0KSB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5mbG93YV9wdWJsaWNfYm9vayh0ZXh0LHV1aWQsdGltZXN0YW1wdHosdGV4dCx0ZXh0LHRleHQsdGV4dCx0ZXh0KSB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwoKLS0gTCdlc3NhaSBlc3QgaW5pdGlhbGlzw6kgcGFyIGZsb3dhX2NyZWF0ZV93b3Jrc3BhY2UuIExlIHNlcnZldXIgZGUgcGFpZW1lbnQKLS0gY29udHLDtGxlIGwnYWN0aXZhdGlvbiBldCBsZXMgZHJvaXRzIGRlcyBhYm9ubmVtZW50cyBwYXlhbnRzLgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMuZmxvd2Ffc3Vic2NyaXB0aW9uc19ndWFyZCgpIHJldHVybnMgdHJpZ2dlcgpsYW5ndWFnZSBwbHBnc3FsIHNldCBzZWFyY2hfcGF0aCA9ICcnIGFzICQkCmJlZ2luCiAgaWYgYXV0aC5yb2xlKCkgPSAnYXV0aGVudGljYXRlZCcgYW5kIHRnX29wID0gJ1VQREFURScgdGhlbgogICAgaWYgbmV3LnN0YXR1cyBpcyBkaXN0aW5jdCBmcm9tIG9sZC5zdGF0dXMgYW5kIG5ldy5zdGF0dXMgPD4gJ2NhbmNlbGVkJyB0aGVuCiAgICAgIHJhaXNlIGV4Y2VwdGlvbiAnU3RhdHV0IHLDqXNlcnbDqSBhdSBzeXN0w6htZSBkZSBwYWllbWVudCc7CiAgICBlbmQgaWY7CiAgICBpZiBuZXcucGxhbiBpcyBkaXN0aW5jdCBmcm9tIG9sZC5wbGFuIGFuZCAoCiAgICAgIG9sZC5zdGF0dXMgPD4gJ3RyaWFsJyBvciBvbGQudHJpYWxfZW5kcyBpcyBudWxsIG9yIG9sZC50cmlhbF9lbmRzIDwgY3VycmVudF9kYXRlCiAgICApIHRoZW4KICAgICAgcmFpc2UgZXhjZXB0aW9uICdDaGFuZ2VtZW50IGRlIGZvcm11bGUgdmlhIGxlIHBhaWVtZW50IHVuaXF1ZW1lbnQnOwogICAgZW5kIGlmOwogIGVuZCBpZjsKICByZXR1cm4gbmV3OwplbmQgJCQ7Cgpkcm9wIHRyaWdnZXIgaWYgZXhpc3RzIGZsb3dhX3N1YnNjcmlwdGlvbnNfZ3VhcmQgb24gcHVibGljLmZsb3dhX3N1YnNjcmlwdGlvbnM7CmNyZWF0ZSB0cmlnZ2VyIGZsb3dhX3N1YnNjcmlwdGlvbnNfZ3VhcmQgYmVmb3JlIHVwZGF0ZSBvbiBwdWJsaWMuZmxvd2Ffc3Vic2NyaXB0aW9ucwogIGZvciBlYWNoIHJvdyBleGVjdXRlIGZ1bmN0aW9uIHB1YmxpYy5mbG93YV9zdWJzY3JpcHRpb25zX2d1YXJkKCk7Cg==
+-- FLOWA — schéma Supabase (projet dédié xyvhlbrdqezepmxyqbui)
+-- Supabase > SQL Editor > coller > Run. Sans risque à relancer (idempotent).
+-- Tables préfixées "flowa_". Architecture multi-établissements : chaque table métier
+-- porte workspace_id ; l'accès est réservé aux membres de l'établissement (RLS).
+
+-- gen_random_uuid() est intégré à PostgreSQL 13+ (aucune extension requise)
+
+-- Établissements (espaces de travail)
+create table if not exists public.flowa_workspaces (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  name text not null,
+  sector text not null default 'beauty'
+    check (sector in ('beauty','wellness','tattoo','pmu','coaching','photography','consulting','services','coworking')),
+  currency text not null default 'EUR',
+  language text not null default 'fr',
+  modules text[] not null default array['copilot'],
+  pilot boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+-- Membres (prépare le multi-collaborateurs de la formule Studio)
+create table if not exists public.flowa_members (
+  workspace_id uuid not null references public.flowa_workspaces(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  role text not null default 'owner' check (role in ('owner','admin','staff')),
+  created_at timestamptz not null default now(),
+  primary key (workspace_id, user_id)
+);
+
+create or replace function public.flowa_is_member(ws uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.flowa_members m where m.workspace_id = ws and m.user_id = auth.uid());
+$$;
+
+create table if not exists public.flowa_clients (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.flowa_workspaces(id) on delete cascade,
+  first_name text not null, last_name text, phone text, email text, birthday date, notes text,
+  extra jsonb not null default '{}'::jsonb,   -- champs des modules métiers (PMU/SMP : peau, contre-indications, consentement…)
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.flowa_services (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.flowa_workspaces(id) on delete cascade,
+  name text not null, category text,
+  duration_min integer not null default 60 check (duration_min > 0),
+  price numeric(12,2) not null default 0 check (price >= 0),
+  deposit numeric(12,2) not null default 0 check (deposit >= 0),
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.flowa_appointments (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.flowa_workspaces(id) on delete cascade,
+  client_id uuid references public.flowa_clients(id) on delete set null,
+  service_id uuid references public.flowa_services(id) on delete set null,
+  starts_at timestamptz not null,
+  duration_min integer not null default 60 check (duration_min > 0),
+  price numeric(12,2) not null default 0,
+  deposit_required numeric(12,2) not null default 0,
+  status text not null default 'pending' check (status in ('pending','confirmed','done','cancelled','no_show')),
+  notes text,
+  extra jsonb not null default '{}'::jsonb,   -- PMU/SMP : technique, pigments, aiguille, date de retouche…
+  created_at timestamptz not null default now()
+);
+create index if not exists flowa_appointments_ws_start on public.flowa_appointments(workspace_id, starts_at);
+
+create table if not exists public.flowa_deposits (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.flowa_workspaces(id) on delete cascade,
+  appointment_id uuid references public.flowa_appointments(id) on delete set null,
+  client_id uuid references public.flowa_clients(id) on delete set null,
+  amount numeric(12,2) not null check (amount >= 0),
+  method text not null default 'card' check (method in ('cash','card','transfer','online','other')),
+  status text not null default 'pending' check (status in ('pending','paid','refunded')),
+  paid_on date, note text,
+  created_at timestamptz not null default now()
+);
+
+-- Abonnements : Starter 19 €, Pro 49 €, Studio 89 € / mois, essai 14 jours, options (addons)
+create table if not exists public.flowa_subscriptions (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null unique references public.flowa_workspaces(id) on delete cascade,
+  plan text not null default 'pro' check (plan in ('starter','pro','studio')),
+  status text not null default 'trial' check (status in ('trial','active','past_due','canceled')),
+  trial_ends date,
+  current_period_end date,
+  addons text[] not null default '{}',
+  provider text, provider_ref text,   -- renseignés uniquement par le webhook du prestataire de paiement
+  created_at timestamptz not null default now()
+);
+
+-- RLS
+alter table public.flowa_workspaces enable row level security;
+alter table public.flowa_members enable row level security;
+drop policy if exists flowa_ws_select on public.flowa_workspaces;
+create policy flowa_ws_select on public.flowa_workspaces for select to authenticated using (public.flowa_is_member(id));
+drop policy if exists flowa_ws_update on public.flowa_workspaces;
+create policy flowa_ws_update on public.flowa_workspaces for update to authenticated using (public.flowa_is_member(id)) with check (public.flowa_is_member(id));
+drop policy if exists flowa_members_select on public.flowa_members;
+create policy flowa_members_select on public.flowa_members for select to authenticated using (public.flowa_is_member(workspace_id));
+
+do $$
+declare t text;
+begin
+  foreach t in array array['flowa_clients','flowa_services','flowa_appointments','flowa_deposits']
+  loop
+    execute format('alter table public.%I enable row level security', t);
+    execute format('drop policy if exists "%s_member" on public.%I', t, t);
+    execute format('create policy "%s_member" on public.%I for all to authenticated using (public.flowa_is_member(workspace_id)) with check (public.flowa_is_member(workspace_id))', t, t);
+  end loop;
+end $$;
+
+-- Les membres peuvent lire l'abonnement. Seul le propriétaire peut modifier
+-- les deux champs utilisés par l'interface, sous réserve du trigger ci-dessous.
+alter table public.flowa_subscriptions enable row level security;
+drop policy if exists flowa_subscriptions_member on public.flowa_subscriptions;
+drop policy if exists flowa_subscriptions_read on public.flowa_subscriptions;
+create policy flowa_subscriptions_read on public.flowa_subscriptions
+  for select to authenticated using (public.flowa_is_member(workspace_id));
+
+drop policy if exists flowa_subscriptions_owner_update on public.flowa_subscriptions;
+create policy flowa_subscriptions_owner_update on public.flowa_subscriptions
+  for update to authenticated
+  using (exists (
+    select 1 from public.flowa_members m
+    where m.workspace_id = flowa_subscriptions.workspace_id
+      and m.user_id = auth.uid() and m.role = 'owner'
+  ))
+  with check (exists (
+    select 1 from public.flowa_members m
+    where m.workspace_id = flowa_subscriptions.workspace_id
+      and m.user_id = auth.uid() and m.role = 'owner'
+  ));
+
+revoke insert, update, delete, truncate on public.flowa_subscriptions
+  from public, anon, authenticated;
+grant select on public.flowa_subscriptions to authenticated;
+grant update (plan, status) on public.flowa_subscriptions to authenticated;
+grant select, insert, update, delete on public.flowa_subscriptions to service_role;
+
+-- Réservation en ligne : colonnes de l'établissement
+alter table public.flowa_workspaces add column if not exists timezone text not null default 'Europe/Paris';
+alter table public.flowa_workspaces add column if not exists slug text;
+alter table public.flowa_workspaces add column if not exists booking_enabled boolean not null default false;
+alter table public.flowa_workspaces add column if not exists booking_note text;
+alter table public.flowa_workspaces add column if not exists hours jsonb not null default
+  '{"1":[["09:00","18:00"]],"2":[["09:00","18:00"]],"3":[["09:00","18:00"]],"4":[["09:00","18:00"]],"5":[["09:00","18:00"]],"6":[["09:00","13:00"]],"0":[]}'::jsonb;
+create unique index if not exists flowa_workspaces_slug on public.flowa_workspaces(lower(slug));
+
+-- Création d'un établissement + membre propriétaire + essai 14 jours (en une transaction)
+drop function if exists public.flowa_create_workspace(text,text,text,text,text[]);
+create or replace function public.flowa_create_workspace(p_name text, p_sector text, p_currency text, p_language text,
+  p_modules text[], p_timezone text default 'Europe/Paris', p_slug text default null)
+returns public.flowa_workspaces language plpgsql security definer set search_path = public as $$
+declare w public.flowa_workspaces;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  insert into public.flowa_workspaces(owner_id, name, sector, currency, language, modules, timezone, slug)
+    values (auth.uid(), p_name, coalesce(p_sector,'beauty'), coalesce(p_currency,'EUR'), coalesce(p_language,'fr'),
+            coalesce(p_modules, array['copilot']), coalesce(p_timezone,'Europe/Paris'), nullif(lower(p_slug),''))
+    returning * into w;
+  insert into public.flowa_members(workspace_id, user_id, role) values (w.id, auth.uid(), 'owner');
+  insert into public.flowa_subscriptions(workspace_id, plan, status, trial_ends) values (w.id, 'pro', 'trial', current_date + 14);
+  return w;
+end $$;
+grant execute on function public.flowa_create_workspace(text,text,text,text,text[],text,text) to authenticated;
+
+-- Page publique : informations minimales (jamais les noms des clients, seulement les créneaux occupés)
+create or replace function public.flowa_public_workspace(p_slug text) returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'name', w.name, 'currency', w.currency, 'language', w.language, 'timezone', w.timezone,
+    'hours', w.hours, 'booking_note', w.booking_note,
+    'services', coalesce((select json_agg(json_build_object('id', s.id, 'name', s.name, 'category', s.category,
+        'duration_min', s.duration_min, 'price', s.price, 'deposit', s.deposit) order by s.category, s.name)
+      from public.flowa_services s where s.workspace_id = w.id and s.active), '[]'::json),
+    'busy', coalesce((select json_agg(json_build_object('starts_at', a.starts_at, 'duration_min', a.duration_min))
+      from public.flowa_appointments a where a.workspace_id = w.id and a.status in ('pending','confirmed')
+        and a.starts_at > now() - interval '1 day' and a.starts_at < now() + interval '60 days'), '[]'::json))
+  from public.flowa_workspaces w
+  where lower(w.slug) = lower(p_slug) and w.booking_enabled and 'booking' = any(w.modules);
+$$;
+
+-- Demande de réservation publique : revérifie tout côté serveur
+create or replace function public.flowa_public_book(p_slug text, p_service_id uuid, p_starts_at timestamptz,
+  p_first_name text, p_last_name text, p_phone text, p_email text, p_note text) returns json
+language plpgsql security definer set search_path = public as $$
+declare w public.flowa_workspaces; s public.flowa_services; c_id uuid; a_id uuid;
+        loc timestamp; dow text; t_start time; t_end time; ok boolean := false; r jsonb;
+begin
+  select * into w from public.flowa_workspaces where lower(slug) = lower(p_slug) and booking_enabled and 'booking' = any(modules);
+  if not found then raise exception 'booking_unavailable'; end if;
+  select * into s from public.flowa_services where id = p_service_id and workspace_id = w.id and active;
+  if not found then raise exception 'service_unavailable'; end if;
+  if coalesce(trim(p_first_name),'') = '' or coalesce(trim(p_phone),'') = '' then raise exception 'missing_fields'; end if;
+  if length(p_first_name) > 80 or length(coalesce(p_last_name,'')) > 80 or length(p_phone) > 40
+     or length(coalesce(p_email,'')) > 120 or length(coalesce(p_note,'')) > 1000 then raise exception 'too_long'; end if;
+  if p_starts_at < now() + interval '2 hours' or p_starts_at > now() + interval '90 days' then raise exception 'out_of_range'; end if;
+  -- horaires d'ouverture, dans le fuseau de l'établissement
+  loc := p_starts_at at time zone w.timezone; dow := extract(dow from loc)::int::text;
+  for r in select * from jsonb_array_elements(coalesce(w.hours -> dow, '[]'::jsonb)) loop
+    t_start := (r ->> 0)::time; t_end := (r ->> 1)::time;
+    if loc::time >= t_start and (loc + make_interval(mins => s.duration_min))::time <= t_end
+       and (loc + make_interval(mins => s.duration_min))::date = loc::date then ok := true; end if;
+  end loop;
+  if not ok then raise exception 'closed'; end if;
+  -- chevauchement
+  perform 1 from public.flowa_appointments a where a.workspace_id = w.id and a.status in ('pending','confirmed')
+    and tstzrange(a.starts_at, a.starts_at + make_interval(mins => a.duration_min)) &&
+        tstzrange(p_starts_at, p_starts_at + make_interval(mins => s.duration_min));
+  if found then raise exception 'slot_taken'; end if;
+  -- anti-abus : 3 demandes en ligne en attente maximum par téléphone
+  if (select count(*) from public.flowa_appointments a join public.flowa_clients c on c.id = a.client_id
+      where a.workspace_id = w.id and c.phone = p_phone and a.status = 'pending' and a.extra ->> 'source' = 'online'
+        and a.starts_at > now()) >= 3 then raise exception 'too_many_requests'; end if;
+  select id into c_id from public.flowa_clients where workspace_id = w.id
+    and (phone = p_phone or (p_email is not null and lower(email) = lower(p_email))) order by created_at limit 1;
+  if c_id is null then
+    insert into public.flowa_clients(workspace_id, first_name, last_name, phone, email, extra)
+      values (w.id, trim(p_first_name), nullif(trim(p_last_name),''), trim(p_phone), nullif(trim(p_email),''), '{"source":"online"}')
+      returning id into c_id;
+  end if;
+  insert into public.flowa_appointments(workspace_id, client_id, service_id, starts_at, duration_min, price, deposit_required, status, notes, extra)
+    values (w.id, c_id, s.id, p_starts_at, s.duration_min, s.price, s.deposit, 'pending', nullif(trim(p_note),''), '{"source":"online"}')
+    returning id into a_id;
+  return json_build_object('ok', true, 'appointment_id', a_id);
+end $$;
+grant execute on function public.flowa_public_workspace(text) to anon, authenticated;
+grant execute on function public.flowa_public_book(text,uuid,timestamptz,text,text,text,text,text) to anon, authenticated;
+
+-- L'essai est initialisé par flowa_create_workspace. Le serveur de paiement
+-- contrôle l'activation et les droits des abonnements payants.
+create or replace function public.flowa_subscriptions_guard() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if auth.role() = 'authenticated' and tg_op = 'UPDATE' then
+    if new.status is distinct from old.status and new.status <> 'canceled' then
+      raise exception 'Statut réservé au système de paiement';
+    end if;
+    if new.plan is distinct from old.plan and (
+      old.status <> 'trial' or old.trial_ends is null or old.trial_ends < current_date
+    ) then
+      raise exception 'Changement de formule via le paiement uniquement';
+    end if;
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists flowa_subscriptions_guard on public.flowa_subscriptions;
+create trigger flowa_subscriptions_guard before update on public.flowa_subscriptions
+  for each row execute function public.flowa_subscriptions_guard();
