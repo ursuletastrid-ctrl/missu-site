@@ -71,6 +71,7 @@
     .mock-grid{grid-template-columns:1.2fr 1fr 1fr}
   }
   @media (max-width:640px){header.nav .links{display:none}}
+  @media (max-width:400px){header.nav .wrap{gap:6px} header.nav .btn{padding:8px 12px;font-size:13px} .logo{font-size:19px} .logo svg{width:24px;height:24px}}
 </style>
 </head>
 <body>
@@ -144,7 +145,7 @@
 
 <footer><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between">
   <span><b style="color:var(--ink)">FLOWA</b> · <span data-i="sig">Your business. Your freedom.</span></span>
-  <span>© 2026 FLOWA</span>
+  <span><a href="/legal" style="color:var(--muted)" data-i="legal">Mentions légales · CGV · Confidentialité</a> · © 2026 FLOWA</span>
 </div></footer>
 
 <script>
@@ -170,7 +171,7 @@
     q_title:"FAQ", q1:"Is the trial really free?", a1:"Yes: 14 days, no credit card. You only pick a plan if FLOWA suits you.",
     q2:"Is FLOWA only for beauty?", a2:"No. FLOWA was born in a beauty and permanent-makeup studio and adapts to coaches, photographers, consultants, service businesses and coworking spaces.",
     q3:"Can I use it on my phone?", a3:"Yes, FLOWA is mobile-first and can be installed on your home screen.",
-    q4:"Is my data protected?", a4:"Each business is isolated: only its members can access its data. You can export it at any time.", sig:"Your business. Your freedom."
+    q4:"Is my data protected?", a4:"Each business is isolated: only its members can access its data. You can export it at any time.", sig:"Your business. Your freedom.", legal:"Legal notice · Terms · Privacy"
   };
   const SECT = { fr:["Beauté","Bien-être","Tatouage","Dermopigmentation","Coachs","Photographes","Consultants","Services","Coworking"],
                  en:["Beauty","Wellness","Tattoo","Permanent makeup","Coaches","Photographers","Consultants","Services","Coworking"] };

@@ -20,10 +20,13 @@ const MODULES = {
   pmu: { plan: "pro", status: "ready" },       // dermopigmentation PMU / SMP
   copilot: { plan: "pro", status: "ready" },   // analyses avancées du copilote
   team: { plan: "studio", status: "soon" },    // multi-collaborateurs
-  booking: { plan: "pro", status: "soon", addon: true }, // réservation en ligne
+  booking: { plan: "pro", status: "ready" },  // réservation en ligne publique
   sms: { plan: "starter", status: "soon", addon: true }, // rappels SMS (à l'usage)
   ai: { plan: "pro", status: "soon", addon: true },      // IA générative (API payante)
 };
+const DEFAULT_HOURS = { 1: [["09:00", "18:00"]], 2: [["09:00", "18:00"]], 3: [["09:00", "18:00"]], 4: [["09:00", "18:00"]], 5: [["09:00", "18:00"]], 6: [["09:00", "13:00"]], 0: [] };
+const browserTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Paris"; } catch { return "Europe/Paris"; } };
+const slugify = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "studio";
 const SECTORS = ["beauty", "wellness", "tattoo", "pmu", "coaching", "photography", "consulting", "services", "coworking"];
 const CURRENCIES = ["EUR", "USD", "GBP", "CHF", "CAD", "XOF", "XAF", "MAD"];
 const PMU_TECHNIQUES = ["microblading", "powder_brows", "lips", "eyeliner", "smp", "camouflage", "areola", "removal", "other"];
@@ -115,6 +118,12 @@ const I18N = {
     channel: "Canal", c_sms: "SMS / WhatsApp", c_insta: "Instagram / Facebook", c_email: "E-mail",
     generate: "Générer", copy: "Copier", ai_soon: "Version actuelle : modèles de textes intelligents générés à partir de vos données. L'IA générative avancée sera activée après votre accord (service payant à l'usage).",
     locked_copilot: "Analyses avancées disponibles avec la formule Pro (incluses pendant l'essai).",
+    booking_title: "Réservation en ligne", booking_on: "Accepter les réservations en ligne", booking_link: "Votre lien de réservation",
+    booking_slug: "Adresse personnalisée", booking_note: "Message affiché aux clients", hours: "Horaires d'ouverture",
+    closed: "Fermé", open_day: "Ouvert", copy_link: "Copier le lien", open_link: "Ouvrir", online: "En ligne",
+    b_online: (n) => `${n} nouvelle(s) demande(s) de réservation en ligne à confirmer.`, slug_taken: "Adresse déjà utilisée",
+    checkout_ok: "Paiement confirmé : votre abonnement est en cours d'activation.", checkout_cancel: "Paiement annulé : aucun montant n'a été débité.",
+    legal: "Mentions et conditions",
   },
   en: {
     tagline: "Let your business flow.", dashboard: "Home", clients: "Clients", services: "Services",
@@ -197,6 +206,12 @@ const I18N = {
     channel: "Channel", c_sms: "SMS / WhatsApp", c_insta: "Instagram / Facebook", c_email: "Email",
     generate: "Generate", copy: "Copy", ai_soon: "Current version: smart text templates built from your data. Advanced generative AI will be enabled after your approval (usage-based paid service).",
     locked_copilot: "Advanced insights are available with the Pro plan (included during the trial).",
+    booking_title: "Online booking", booking_on: "Accept online bookings", booking_link: "Your booking link",
+    booking_slug: "Custom address", booking_note: "Message shown to clients", hours: "Opening hours",
+    closed: "Closed", open_day: "Open", copy_link: "Copy link", open_link: "Open", online: "Online",
+    b_online: (n) => `${n} new online booking request(s) to confirm.`, slug_taken: "Address already taken",
+    checkout_ok: "Payment confirmed: your subscription is being activated.", checkout_cancel: "Payment cancelled: nothing was charged.",
+    legal: "Legal & terms",
   },
 };
 const LS = {
@@ -229,11 +244,13 @@ const weekdayName = (i) => new Date(2024, 0, 7 + i).toLocaleDateString(locale(),
 // ---------- stockage ----------
 const TABLES = ["clients", "services", "appointments", "deposits", "subscriptions"];
 class LocalStore {
-  constructor() { this.key = "flowa:demo"; this.data = LS.get(this.key, null); if (!this.data || !this.data.workspace) { this.data = this.seed(); } this.persist(); }
+  constructor() { this.key = "flowa:demo"; this.data = LS.get(this.key, null); if (!this.data || !this.data.workspace) { this.data = this.seed(); }
+    const w = this.data.workspace; if (!w.slug) Object.assign(w, { slug: "demo", booking_enabled: true, timezone: browserTz(), hours: DEFAULT_HOURS, booking_note: "", modules: [...new Set([...(w.modules || []), "booking"])] });
+    this.persist(); }
   get live() { return false; }
   seed() {
     const now = new Date(), iso = now.toISOString(), fr = lang === "fr";
-    const d = { workspace: { id: uid(), name: "MYU Beauty Studio", sector: "pmu", currency: "EUR", language: lang, modules: ["pmu", "copilot"], pilot: true },
+    const d = { workspace: { id: uid(), name: "MYU Beauty Studio", sector: "pmu", currency: "EUR", language: lang, modules: ["pmu", "copilot", "booking"], pilot: true, slug: "demo", booking_enabled: true, timezone: browserTz(), hours: DEFAULT_HOURS, booking_note: "" },
       clients: [], services: [], appointments: [], deposits: [], subscriptions: [] };
     const s = (name, category, duration_min, price, deposit) => ({ id: uid(), name, category, duration_min, price, deposit, active: true, created_at: iso });
     d.services.push(s(fr ? "Microblading sourcils" : "Microblading brows", "PMU", 150, 250, 50), s("Candy Lips", "PMU", 150, 280, 50),
@@ -285,7 +302,7 @@ class SupaStore {
     this.wsId = data[0].id; return data[0];
   }
   async createWorkspace(ws) {
-    const { data, error } = await this.sb.rpc("flowa_create_workspace", { p_name: ws.name, p_sector: ws.sector, p_currency: ws.currency, p_language: ws.language, p_modules: ws.modules });
+    const { data, error } = await this.sb.rpc("flowa_create_workspace", { p_name: ws.name, p_sector: ws.sector, p_currency: ws.currency, p_language: ws.language, p_modules: ws.modules, p_timezone: ws.timezone, p_slug: ws.slug });
     if (error) throw error; const row = Array.isArray(data) ? data[0] : data; this.wsId = row.id; return row;
   }
   async saveWorkspace(patch) { const { data, error } = await this.sb.from("flowa_workspaces").update(patch).eq("id", this.wsId).select().single(); if (error) throw error; return data; }
@@ -377,7 +394,7 @@ function apptRow(a, showDate) {
     ? (paid >= need ? `<div class="small" style="color:var(--ok)">${t("deposit_ok")}</div>` : `<div class="small" style="color:var(--warn)">${t("deposit_due")} ${money(need - paid)}</div>`) : "";
   return `<button class="row" data-edit="appointments" data-id="${a.id}">
     <div class="time">${hm(d)}</div>
-    <div class="main"><div class="t">${esc(fullName(c))}</div><div class="s">${showDate ? esc(fmtDate(d)) + " · " : ""}${esc(s ? s.name : "—")} · ${a.duration_min} ${t("min")}</div></div>
+    <div class="main"><div class="t">${esc(fullName(c))}${a.extra && a.extra.source === "online" ? ` <span class="chip" style="padding:2px 8px">${t("online")}</span>` : ""}</div><div class="s">${showDate ? esc(fmtDate(d)) + " · " : ""}${esc(s ? s.name : "—")} · ${a.duration_min} ${t("min")}</div></div>
     <div class="r">${badge(a.status, t("st_" + a.status))}<div style="margin-top:4px;font-weight:600">${money(a.price)}</div>${dep}</div></button>`;
 }
 
@@ -473,6 +490,8 @@ function briefingLines(m) {
   out.push(m.todays.length ? L.b_today(m.todays.length, hm(new Date(m.todays[0].starts_at))) : L.b_none_today);
   if (m.depPending > 0) out.push(L.b_deposits(money(m.depPending)));
   if (hasModule("pmu") && m.touchups.length) out.push(L.b_touchups(m.touchups.length));
+  const online = state.db.appointments.filter((a) => a.status === "pending" && a.extra && a.extra.source === "online" && new Date(a.starts_at) >= new Date()).length;
+  if (online) out.splice(1, 0, L.b_online(online));
   if (m.birthdays.length) out.push(L.b_birthdays(m.birthdays.length));
   out.push(L.b_forecast(money(m.revenue), money(m.forecast)));
   return out;
@@ -579,7 +598,22 @@ function viewSettings() {
     <div class="field"><label>${t("data_mode")}</label><div>${live ? `<span class="chip live">${t("mode_live")}</span> <span class="muted small">${esc(state.user?.email || "")}</span>` : `<span class="chip">${t("mode_demo")}</span><p class="notice" style="margin-top:10px">${t("demo_note")}</p>`}</div></div>
     <div class="toolbar"><button class="btn ghost" data-nav="plans">${t("modules")}</button><button class="btn ghost" data-action="export">${t("export")}</button>
     ${live ? `<button class="btn danger" data-action="logout">${t("logout")}</button>` : `<button class="btn danger" data-action="resetdemo">${t("reset_demo")}</button>`}</div></div>
-    <p class="muted small" style="margin-top:18px">${BRAND} · v1.0 · ${t("tagline")}</p>`;
+    ${bookingSettings()}
+    <p class="muted small" style="margin-top:18px">${BRAND} · v1.1 · ${t("tagline")} · <a href="/legal" target="_blank" rel="noopener">${t("legal")}</a></p>`;
+}
+function bookingUrl() { return `${location.origin}/r/${encodeURIComponent(state.ws.slug || "")}`; }
+function bookingSettings() {
+  if (!moduleUsable("booking")) return "";
+  const ws = state.ws, H = ws.hours || DEFAULT_HOURS, on = !!ws.booking_enabled;
+  const day = (i) => { const r = (H[i] || [])[0]; return `<div class="row hours-row"><label class="check"><input type="checkbox" data-hour-open="${i}" ${r ? "checked" : ""}> ${esc(weekdayName(i))}</label>
+      ${r ? `<span class="hours-times"><input type="time" value="${r[0]}" data-hour-from="${i}" aria-label="${esc(weekdayName(i))} ⇢"><span class="muted">→</span><input type="time" value="${r[1]}" data-hour-to="${i}" aria-label="${esc(weekdayName(i))} ⇠"></span>` : `<span class="muted small">${t("closed")}</span>`}</div>`; };
+  return `<div class="card" style="margin-top:16px"><h2>${t("booking_title")}</h2>
+    <div class="field" style="margin-top:12px"><label class="check"><input type="checkbox" data-ws-check="booking_enabled" ${on ? "checked" : ""}> ${t("booking_on")}</label></div>
+    <div class="field"><label for="ws_slug">${t("booking_slug")}</label><input id="ws_slug" value="${esc(ws.slug || "")}" data-ws-slug></div>
+    ${on ? `<div class="field"><label>${t("booking_link")}</label><pre class="copy" style="margin:0" id="booklink">${esc(bookingUrl())}</pre>
+      <div class="toolbar" style="margin-top:8px"><button class="btn" data-action="copylink">${t("copy_link")}</button><a class="btn ghost" href="${esc(bookingUrl())}" target="_blank" rel="noopener">${t("open_link")}</a></div></div>` : ""}
+    <div class="field"><label for="ws_note">${t("booking_note")}</label><textarea id="ws_note" data-ws-note>${esc(ws.booking_note || "")}</textarea></div>
+    <label>${t("hours")}</label><div class="list">${[1, 2, 3, 4, 5, 6, 0].map(day).join("")}</div></div>`;
 }
 
 const VIEWS = { dashboard: viewDashboard, appointments: viewAppointments, clients: viewClients, services: viewServices, deposits: viewDeposits, copilot: viewCopilot, plans: viewPlans, settings: viewSettings };
@@ -717,10 +751,17 @@ async function subAction(kind, plan) {
     } else if (kind === "cancelsub") { if (!s || !confirm(t("cancel_sub") + " ?")) return; await state.store.update("subscriptions", s.id, { status: "canceled" }); }
     else if (kind === "plan") {
       if (s && s.status === "trial") await state.store.update("subscriptions", s.id, { plan }); // choix de formule pendant l'essai : aucun paiement
+      else if (state.cfg.paymentsEnabled && state.store.live) return startCheckout(plan);
       else { alert(t("payment_soon")); return; } // activation payante : jamais sans prestataire validé
     }
     await reload(["subscriptions"]); render(); toast(t("saved"));
   } catch (e) { alert(e.message || e); }
+}
+async function startCheckout(plan) {
+  const { data } = await state.sb.auth.getSession();
+  const r = await fetch("/api/billing/checkout", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + (data.session && data.session.access_token) }, body: JSON.stringify({ plan, workspace_id: state.ws.id }) });
+  const j = await r.json().catch(() => ({}));
+  if (r.ok && j.url) location.href = j.url; else alert(t("payment_soon"));
 }
 async function saveWs(patch) { state.ws = await state.store.saveWorkspace(patch); }
 async function toggleModule(m) {
@@ -759,6 +800,7 @@ document.addEventListener("click", async (e) => {
     else if (a === "more") openSheet(t("more"), `<div class="menu">${["services", "deposits", "plans", "settings"].map((v) => `<button data-nav="${v}">${icon(v)}${t(v)}</button>`).join("")}</div>`);
     else if (a === "trial" || a === "cancelsub") subAction(a);
     else if (a === "export") exportData();
+    else if (a === "copylink") { try { await navigator.clipboard.writeText(bookingUrl()); } catch {} toast(t("copied")); }
     else if (a === "copycamp") { try { await navigator.clipboard.writeText(campaignText()); } catch {} toast(t("copied")); }
     else if (a === "resetdemo") { if (confirm(t("reset_confirm"))) { state.store.reset(); state.ws = await state.store.workspace(); await reload(); render(); toast(t("saved")); } }
     else if (a === "logout") { await state.sb.auth.signOut(); location.reload(); }
@@ -780,6 +822,19 @@ document.addEventListener("change", async (e) => {
     const patch = { [e.target.dataset.ws]: e.target.value };
     if (patch.sector === "pmu" && !hasModule("pmu")) patch.modules = [...(state.ws.modules || []), "pmu"];
     await saveWs(patch); render(); toast(t("saved"));
+  }
+  if (e.target.matches("[data-ws-check]")) { await saveWs({ [e.target.dataset.wsCheck]: e.target.checked }); render(); toast(t("saved")); }
+  if (e.target.matches("[data-ws-slug]")) {
+    const v = slugify(e.target.value);
+    try { await saveWs({ slug: v }); render(); toast(t("saved")); } catch (er) { toast(t("slug_taken")); render(); }
+  }
+  if (e.target.matches("[data-ws-note]")) { await saveWs({ booking_note: e.target.value }); toast(t("saved")); }
+  if (e.target.matches("[data-hour-open],[data-hour-from],[data-hour-to]")) {
+    const H = JSON.parse(JSON.stringify(state.ws.hours || DEFAULT_HOURS)), d = e.target.dataset;
+    const i = d.hourOpen ?? d.hourFrom ?? d.hourTo;
+    if (d.hourOpen !== undefined) H[i] = e.target.checked ? [["09:00", "18:00"]] : [];
+    else { const r = (H[i] && H[i][0]) || ["09:00", "18:00"]; if (d.hourFrom !== undefined) r[0] = e.target.value; else r[1] = e.target.value; if (r[0] < r[1]) H[i] = [r]; }
+    await saveWs({ hours: H }); render(); toast(t("saved"));
   }
   if (e.target.matches("[data-camp]")) { state.campaign[e.target.dataset.camp] = e.target.value; const p = document.getElementById("camptext"); if (p) p.textContent = campaignText(); }
 });
@@ -814,7 +869,7 @@ function renderSetup(err) {
 async function doSetup(form) {
   const name = form.name.value.trim(); if (!name) return;
   const sector = form.sector.value;
-  try { state.ws = await state.store.createWorkspace({ name, sector, currency: form.currency.value, language: lang, modules: sector === "pmu" ? ["pmu", "copilot"] : ["copilot"] }); await loadApp(); }
+  try { state.ws = await state.store.createWorkspace({ name, sector, currency: form.currency.value, language: lang, timezone: browserTz(), slug: slugify(name) + "-" + Math.random().toString(36).slice(2, 6), modules: sector === "pmu" ? ["pmu", "copilot", "booking"] : ["copilot", "booking"] }); await loadApp(); }
   catch (e) { renderSetup(e.message || String(e)); }
 }
 async function doAuth(form) {
@@ -853,5 +908,8 @@ async function boot() {
   } else startApp(new LocalStore());
 }
 window.__flowa = { state, t, analyze, metrics, effectivePlan }; // aide aux tests
+const qs = new URLSearchParams(location.search);
+if (qs.get("checkout")) setTimeout(() => toast(t(qs.get("checkout") === "success" ? "checkout_ok" : "checkout_cancel")), 800);
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
 boot();
 })();

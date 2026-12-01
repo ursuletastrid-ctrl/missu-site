@@ -21,8 +21,10 @@ Architecture prévue pour : coachs, photographes, consultants, indépendants, en
 | `/` | Landing page commerciale bilingue (FR/EN), tarifs, FAQ, mode clair/sombre |
 | `/app` | Application (mode en ligne si Supabase est configuré, sinon démo locale) |
 | `/app?demo` | Force la démo locale (établissement pilote MYU Beauty Studio) |
+| `/r/<adresse>` | Page publique de réservation en ligne d'un établissement (`/r/demo` en démo) |
+| `/legal` | Mentions légales, CGV, confidentialité (projet à faire valider) |
 
-## Fonctionnalités opérationnelles (v1.0)
+## Fonctionnalités opérationnelles (v1.1)
 
 - **Agenda** : vue jour avec navigation, à venir, tous ; statuts ; remplissage auto depuis la prestation ; acompte dû / réglé.
 - **Clients** : fiche, recherche, historique, CA par client, anniversaires.
@@ -41,6 +43,14 @@ Architecture prévue pour : coachs, photographes, consultants, indépendants, en
 - **Design** : violet profond, lavande, blanc, anthracite ; dégradés ; animations discrètes (respect de
   `prefers-reduced-motion`) ; mode clair / sombre / automatique ; mobile d'abord, installable (PWA).
 - **Données** : export JSON ; multi-établissements avec rôles (owner/admin/staff) prêts côté base.
+- **Réservation en ligne** (v1.1) : lien public `/r/<adresse>` ; choix de la prestation, du jour et du créneau
+  (calculés selon les horaires d'ouverture, la durée, les RDV existants, dans le fuseau de l'établissement, 2 h de
+  prévenance) ; coordonnées + consentement ; acompte annoncé ; la demande arrive « en attente » avec le badge
+  « En ligne » et apparaît dans le briefing. La base revérifie tout (horaires, chevauchement, anti-abus : 3 demandes
+  en attente max par téléphone) et n'expose jamais les données des clients.
+- **Paiement des abonnements (préparé, désactivé)** : Stripe Checkout + webhook signé. Rien ne peut être débité
+  tant que `PAYMENTS_ENABLED` n'est pas à `true` avec des clés Stripe valides.
+- **Mode hors ligne** : l'application installée s'ouvre sans réseau (service worker « réseau d'abord »).
 
 ## Activer la base en ligne (Supabase `xyvhlbrdqezepmxyqbui`)
 
@@ -52,12 +62,25 @@ Architecture prévue pour : coachs, photographes, consultants, indépendants, en
 
 Jamais de clé `service_role` dans le navigateur ni dans le dépôt.
 
+## Activer le paiement (uniquement après votre validation)
+
+Variables Vercel : `PAYMENTS_ENABLED=true`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
+`STRIPE_PRICE_STARTER`, `STRIPE_PRICE_PRO`, `STRIPE_PRICE_STUDIO` (identifiants `price_…` créés dans Stripe,
+abonnements mensuels 19 / 49 / 89 €), `SUPABASE_SERVICE_ROLE_KEY` (serveur uniquement), `SUPABASE_ANON_KEY`.
+Webhook Stripe : `https://<domaine>/api/billing/webhook` (événements `checkout.session.completed`,
+`customer.subscription.updated`, `customer.subscription.deleted`). Commencer en mode test Stripe (`sk_test_…`).
+
+## Tests
+
+Voir `tests/README.md` : 153 tests automatisés (application, mode en ligne simulé, réservation, mobile 320 px,
+paiement, schéma SQL exécuté dans PostgreSQL).
+
 ## Feuille de route
 
 1. Dépôt GitHub `flowa` indépendant (à créer, puis y copier ce dossier).
 2. Nom définitif + dépôt de marque (voir l'étude de nom).
 3. Paiement des abonnements (Stripe Billing recommandé) + webhook serveur qui passe `status` à `active`.
-4. Réservation en ligne publique avec acompte (Stripe / SumUp).
+4. Encaissement en ligne de l'acompte lors de la réservation (Stripe / SumUp).
 5. Rappels SMS / e-mail.
 6. Copilote IA générative (API Claude) — sur validation du budget.
 7. Multi-collaborateurs (formule Studio) : invitations, agendas par membre.

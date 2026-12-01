@@ -115,3 +115,10 @@ pre.copy{white-space:pre-wrap;background:var(--surface-2);border-radius:12px;pad
   .side .grow{flex:1}
   main{margin:0;max-width:none}
 }
+
+.hours-row{cursor:default;padding:8px 12px;flex-wrap:wrap;gap:8px}
+.hours-row .check{margin:0;flex:1 1 130px;text-transform:capitalize}
+.hours-times{display:flex;align-items:center;gap:6px;flex:1 1 220px;min-width:0}
+.hours-times input{flex:1 1 0;min-width:0;padding:8px}
+pre.copy{overflow-wrap:anywhere}
+main,.shell{min-width:0}
