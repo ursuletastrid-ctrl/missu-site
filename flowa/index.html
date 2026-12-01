@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FLOWA — Let your business flow.</title>
+<meta name="description" content="FLOWA, le logiciel intelligent de gestion et de développement des entreprises indépendantes : agenda, clients, acomptes, abonnements et copilote.">
+<meta property="og:title" content="FLOWA — Let your business flow.">
+<meta property="og:description" content="Agenda, clients, acomptes et copilote intelligent pour les entreprises indépendantes.">
+<meta name="theme-color" content="#4B2A9B">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("flowa:theme");t=t&&JSON.parse(t);if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/theme.css">
+<style>
+  body{overflow-x:hidden}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+  header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  header.nav .wrap{display:flex;align-items:center;gap:10px;height:60px}
+  header.nav .sp{flex:1}
+  header.nav .links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;margin-right:18px}
+  .icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;height:36px;min-width:36px;padding:0 10px;font-size:12px;font-weight:700}
+  .hero{position:relative;padding:72px 0 56px;text-align:center;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-40% -20% auto;height:640px;background:radial-gradient(closest-side,rgba(109,75,216,.28),transparent 70%),radial-gradient(closest-side at 70% 40%,rgba(185,164,247,.35),transparent 70%);filter:blur(10px);z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(3%,4%,0) scale(1.08)}}
+  .pill-top{display:inline-block;font-size:12px;font-weight:700;color:var(--primary);background:var(--lavender-soft);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  h1.big{font-size:clamp(38px,8vw,72px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:0 auto 18px;max-width:900px}
+  .lead{font-size:clamp(16px,2.4vw,20px);color:var(--muted);max-width:640px;margin:0 auto 28px}
+  .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn.lg{padding:14px 24px;font-size:16px}
+  .mock{margin:48px auto 0;max-width:920px;border-radius:24px;border:1px solid var(--line);background:var(--surface);box-shadow:0 30px 80px rgba(75,42,155,.18);padding:16px;text-align:left}
+  .mock .bar{display:flex;gap:6px;margin-bottom:12px}.mock .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+  .mock-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .m-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+  .m-card.g{background:var(--grad);color:#fff;border:0}
+  .m-k{font-size:12px;color:var(--muted);font-weight:600}.m-card.g .m-k{color:rgba(255,255,255,.8)}
+  .m-v{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .m-row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+  section{padding:64px 0}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
+  h2.sec{font-size:clamp(28px,5vw,42px);letter-spacing:-.035em;line-height:1.1;margin:8px 0 14px;font-weight:800}
+  .sub{color:var(--muted);max-width:620px}
+  .features{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+  .feat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);transition:transform .25s ease,border-color .25s}
+  .feat:hover{transform:translateY(-3px);border-color:var(--lavender)}
+  .feat .ic{width:42px;height:42px;border-radius:12px;background:var(--grad-soft);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+  .feat h3{margin:0 0 6px;font-size:17px}.feat p{margin:0;color:var(--muted);font-size:14.5px}
+  .sectors{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .sectors span{padding:9px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:14px}
+  .copilot{background:var(--grad);color:#fff;border-radius:28px;padding:36px 22px;display:grid;gap:22px}
+  .copilot .eyebrow{color:#fff;opacity:.8}.copilot .sub{color:rgba(255,255,255,.85)}
+  .copilot ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .copilot li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;font-weight:600}
+  .pricing{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+  .price-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .price-card.hl{border:2px solid var(--primary);position:relative}
+  .price-card.hl::after{content:attr(data-badge);position:absolute;top:-12px;left:24px;background:var(--grad);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .price-card .p{font-size:44px;font-weight:800;letter-spacing:-.04em;margin:6px 0}.price-card .p small{font-size:15px;color:var(--muted);font-weight:600}
+  .price-card ul{padding-left:18px;color:var(--muted);flex:1;margin:10px 0 20px}.price-card li{margin:6px 0}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer}details p{color:var(--muted);margin:10px 0 0}
+  footer{padding:36px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (min-width:760px){
+    .features{grid-template-columns:repeat(3,1fr)}
+    .pricing{grid-template-columns:repeat(3,1fr)}
+    .copilot{grid-template-columns:1fr 1fr;padding:48px;align-items:center}
+    .mock-grid{grid-template-columns:1.2fr 1fr 1fr}
+  }
+  @media (max-width:640px){header.nav .links{display:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E1F8C"/><stop offset=".55" stop-color="#6D4BD8"/><stop offset="1" stop-color="#B9A4F7"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M14 38c6-10 12-10 18 0s12 10 18 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M14 26c6-10 12-10 18 0s12 10 18 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/></svg><b>flowa</b></a>
+  <div class="sp"></div>
+  <nav class="links"><a href="#features" data-i="nav_features">Fonctionnalités</a><a href="#copilot" data-i="nav_copilot">Copilote</a><a href="#pricing" data-i="nav_pricing">Tarifs</a></nav>
+  <button class="icon-btn" id="theme" aria-label="Theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+  <button class="icon-btn" id="lang">EN</button>
+  <a class="btn" href="/app" data-i="login">Se connecter</a>
+</div></header>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <span class="pill-top" data-i="pill">Nouveau · Copilote intelligent inclus</span>
+    <h1 class="big"><span class="grad-text">Let your business flow.</span></h1>
+    <p class="lead" data-i="lead">Agenda, clients, acomptes et abonnements réunis dans un seul outil, avec un copilote qui vous aide chaque jour à remplir votre agenda et à développer votre chiffre d'affaires.</p>
+    <div class="cta"><a class="btn grad lg" href="/app" data-i="cta">Essai gratuit 14 jours</a><a class="btn ghost lg" href="/app?demo" data-i="cta2">Voir la démo</a></div>
+    <p class="small" style="color:var(--muted);margin-top:12px;font-size:13px" data-i="nocard">Sans carte bancaire · Résiliable à tout moment</p>
+    <div class="mock reveal" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="mock-grid">
+        <div class="m-card g"><div class="m-k" data-i="m_brief">Briefing du jour</div><div style="margin-top:8px;font-weight:600;line-height:1.6" data-i="m_brief_t">4 rendez-vous aujourd'hui, premier à 9:00.<br>Mardi est votre jour le plus calme : une offre ciblée peut le remplir.</div></div>
+        <div class="m-card"><div class="m-k" data-i="m_rev">CA du mois</div><div class="m-v">4 820 €</div><div class="m-k" style="margin-top:6px;color:var(--ok)">+18 %</div></div>
+        <div class="m-card"><div class="m-k" data-i="m_next">Prochains RDV</div><div class="m-row"><span>09:00</span><span>Microblading</span></div><div class="m-row"><span>11:30</span><span>Coaching</span></div><div class="m-row"><span>15:00</span><span>Shooting</span></div></div>
+      </div>
+    </div>
+  </div></div>
+
+  <section id="features"><div class="wrap">
+    <div class="eyebrow reveal" data-i="f_eyebrow">Tout ce qu'il faut</div>
+    <h2 class="sec reveal" data-i="f_title">Pensé pour les indépendants qui veulent grandir.</h2>
+    <p class="sub reveal" data-i="f_sub">Simple dès le premier jour, assez puissant pour accompagner un studio, une équipe ou plusieurs établissements.</p>
+    <div class="features">
+      <div class="feat reveal"><div class="ic">📅</div><h3 data-i="f1">Agenda intelligent</h3><p data-i="f1d">Vue jour, à venir, statuts, rappels des acomptes dus. Fluide sur mobile.</p></div>
+      <div class="feat reveal"><div class="ic">👥</div><h3 data-i="f2">Fichier clients</h3><p data-i="f2d">Historique, notes, anniversaires, chiffre d'affaires par client.</p></div>
+      <div class="feat reveal"><div class="ic">💳</div><h3 data-i="f3">Acomptes maîtrisés</h3><p data-i="f3d">Montants demandés, encaissés, remboursés : fini les absences non payées.</p></div>
+      <div class="feat reveal"><div class="ic">🧩</div><h3 data-i="f4">Modules métiers</h3><p data-i="f4d">Dermopigmentation PMU / SMP : technique, pigments, consentement, retouches.</p></div>
+      <div class="feat reveal"><div class="ic">🌍</div><h3 data-i="f5">International</h3><p data-i="f5d">Français et anglais, multidevise (EUR, USD, GBP, CHF, CAD, XOF…).</p></div>
+      <div class="feat reveal"><div class="ic">🔒</div><h3 data-i="f6">Sécurisé</h3><p data-i="f6d">Données chiffrées en transit, accès strictement réservé à votre équipe.</p></div>
+    </div>
+    <div class="sectors reveal" id="sectors"></div>
+  </div></section>
+
+  <section id="copilot"><div class="wrap">
+    <div class="copilot reveal">
+      <div><div class="eyebrow" data-i="c_eyebrow">Copilote entrepreneurial</div><h2 class="sec" style="color:#fff" data-i="c_title">Plus qu'un agenda : un copilote.</h2><p class="sub" data-i="c_sub">FLOWA analyse votre activité et vous dit quoi faire pour remplir votre agenda, fidéliser et augmenter votre chiffre d'affaires.</p></div>
+      <ul><li data-i="c1">☀️ Briefing quotidien personnalisé</li><li data-i="c2">📉 Créneaux sous-exploités détectés</li><li data-i="c3">💶 Conseils de tarification</li><li data-i="c4">💌 Campagnes marketing prêtes à envoyer</li><li data-i="c5">📈 Prévisions de chiffre d'affaires</li></ul>
+    </div>
+  </div></section>
+
+  <section id="pricing"><div class="wrap">
+    <div class="eyebrow reveal" data-i="p_eyebrow">Tarifs</div>
+    <h2 class="sec reveal" data-i="p_title">Des formules simples, sans engagement.</h2>
+    <p class="sub reveal" data-i="p_sub">14 jours d'essai gratuit avec toutes les fonctionnalités. Options complémentaires disponibles.</p>
+    <div class="pricing">
+      <div class="price-card reveal"><h3>Starter</h3><div class="p">19 €<small data-i="pm"> / mois</small></div><ul><li data-i="s1">Clients, prestations et agenda illimités</li><li data-i="s2">Suivi des acomptes et du CA</li><li data-i="s3">Briefing quotidien</li><li data-i="s4">Mobile, FR / EN, multidevise</li></ul><a class="btn ghost" href="/app" data-i="try">Essayer gratuitement</a></div>
+      <div class="price-card hl reveal" data-badge="Populaire"><h3>Pro</h3><div class="p">49 €<small data-i="pm"> / mois</small></div><ul><li data-i="p1">Tout Starter</li><li data-i="p2">Copilote complet</li><li data-i="p3">Modules métiers (PMU / SMP…)</li><li data-i="p4">Générateur de campagnes</li><li data-i="p5">Exports</li></ul><a class="btn grad" href="/app" data-i="try">Essayer gratuitement</a></div>
+      <div class="price-card reveal"><h3>Studio</h3><div class="p">89 €<small data-i="pm"> / mois</small></div><ul><li data-i="t1">Tout Pro</li><li data-i="t2">Multi-collaborateurs (bientôt)</li><li data-i="t3">Plusieurs établissements</li><li data-i="t4">Accompagnement à la mise en place</li></ul><a class="btn ghost" href="/app" data-i="try">Essayer gratuitement</a></div>
+    </div>
+  </div></section>
+
+  <section id="faq" style="padding-top:0"><div class="wrap" style="max-width:780px">
+    <h2 class="sec reveal" data-i="q_title">Questions fréquentes</h2>
+    <details class="reveal"><summary data-i="q1">L'essai est-il vraiment gratuit ?</summary><p data-i="a1">Oui : 14 jours, sans carte bancaire. Vous choisissez une formule seulement si FLOWA vous convient.</p></details>
+    <details class="reveal"><summary data-i="q2">FLOWA est-il réservé à la beauté ?</summary><p data-i="a2">Non. FLOWA est né dans un studio de beauté et de dermopigmentation, et s'adapte aux coachs, photographes, consultants, entreprises de services et espaces de coworking.</p></details>
+    <details class="reveal"><summary data-i="q3">Puis-je l'utiliser sur mon téléphone ?</summary><p data-i="a3">Oui, FLOWA est conçu d'abord pour le mobile et peut s'installer sur l'écran d'accueil.</p></details>
+    <details class="reveal"><summary data-i="q4">Mes données sont-elles protégées ?</summary><p data-i="a4">Chaque établissement est cloisonné : seuls ses membres peuvent accéder à ses données. Vous pouvez les exporter à tout moment.</p></details>
+  </div></section>
+</main>
+
+<footer><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between">
+  <span><b style="color:var(--ink)">FLOWA</b> · <span data-i="sig">Your business. Your freedom.</span></span>
+  <span>© 2026 FLOWA</span>
+</div></footer>
+
+<script>
+(() => {
+  const EN = {
+    nav_features:"Features", nav_copilot:"Copilot", nav_pricing:"Pricing", login:"Sign in", pill:"New · Smart copilot included",
+    lead:"Calendar, clients, deposits and subscriptions in one tool, with a copilot that helps you fill your calendar and grow revenue every day.",
+    cta:"Start 14-day free trial", cta2:"See the demo", nocard:"No credit card · Cancel anytime",
+    m_brief:"Today's briefing", m_brief_t:"4 appointments today, first at 9:00.<br>Tuesday is your quietest day: a targeted offer can fill it.", m_rev:"Revenue this month", m_next:"Upcoming",
+    f_eyebrow:"Everything you need", f_title:"Built for independents who want to grow.", f_sub:"Simple from day one, powerful enough for a studio, a team or several locations.",
+    f1:"Smart calendar", f1d:"Day and upcoming views, statuses, deposit reminders. Smooth on mobile.",
+    f2:"Client records", f2d:"History, notes, birthdays, revenue per client.",
+    f3:"Deposits under control", f3d:"Requested, collected, refunded: no more unpaid no-shows.",
+    f4:"Industry modules", f4d:"Permanent makeup PMU / SMP: technique, pigments, consent, touch-ups.",
+    f5:"International", f5d:"English and French, multi-currency (EUR, USD, GBP, CHF, CAD, XOF…).",
+    f6:"Secure", f6d:"Encrypted in transit, access strictly limited to your team.",
+    c_eyebrow:"Business copilot", c_title:"More than a calendar: a copilot.", c_sub:"FLOWA analyses your business and tells you what to do to fill your calendar, retain clients and grow revenue.",
+    c1:"☀️ Personalised daily briefing", c2:"📉 Underused slots detected", c3:"💶 Pricing advice", c4:"💌 Ready-to-send marketing campaigns", c5:"📈 Revenue forecasts",
+    p_eyebrow:"Pricing", p_title:"Simple plans, no commitment.", p_sub:"14-day free trial with every feature. Add-ons available.", pm:" / month", try:"Try for free",
+    s1:"Unlimited clients, services and calendar", s2:"Deposit and revenue tracking", s3:"Daily briefing", s4:"Mobile, EN / FR, multi-currency",
+    p1:"Everything in Starter", p2:"Full copilot", p3:"Industry modules (PMU / SMP…)", p4:"Campaign generator", p5:"Exports",
+    t1:"Everything in Pro", t2:"Team members (coming soon)", t3:"Multiple locations", t4:"Guided onboarding",
+    q_title:"FAQ", q1:"Is the trial really free?", a1:"Yes: 14 days, no credit card. You only pick a plan if FLOWA suits you.",
+    q2:"Is FLOWA only for beauty?", a2:"No. FLOWA was born in a beauty and permanent-makeup studio and adapts to coaches, photographers, consultants, service businesses and coworking spaces.",
+    q3:"Can I use it on my phone?", a3:"Yes, FLOWA is mobile-first and can be installed on your home screen.",
+    q4:"Is my data protected?", a4:"Each business is isolated: only its members can access its data. You can export it at any time.", sig:"Your business. Your freedom."
+  };
+  const SECT = { fr:["Beauté","Bien-être","Tatouage","Dermopigmentation","Coachs","Photographes","Consultants","Services","Coworking"],
+                 en:["Beauty","Wellness","Tattoo","Permanent makeup","Coaches","Photographers","Consultants","Services","Coworking"] };
+  const FR = {}; document.querySelectorAll("[data-i]").forEach(el => FR[el.dataset.i] = el.innerHTML);
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+  const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  let lang = get("flowa:lang", (navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en");
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i]").forEach(el => { const v = (lang === "en" ? EN : FR)[el.dataset.i]; if (v != null) el.innerHTML = v; });
+    document.querySelector(".price-card.hl").dataset.badge = lang === "en" ? "Popular" : "Populaire";
+    document.getElementById("lang").textContent = lang === "fr" ? "EN" : "FR";
+    document.getElementById("sectors").innerHTML = SECT[lang].map(s => `<span>${s}</span>`).join("");
+  }
+  document.getElementById("lang").onclick = () => { lang = lang === "fr" ? "en" : "fr"; set("flowa:lang", lang); apply(); };
+  document.getElementById("theme").onclick = () => {
+    const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+    const th = dark ? "light" : "dark"; document.documentElement.dataset.theme = th; set("flowa:theme", th);
+  };
+  apply();
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+  document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 6) * 60 + "ms"; io ? io.observe(el) : el.classList.add("in"); });
+})();
+</script>
+</body>
+</html>
