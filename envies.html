@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes envies MYU · MYU by Miss’U</title>
+<meta name="description" content="Choisissez vos dates, vos envies MYU, et envoyez le lien à vos proches : ils savent enfin quoi vous offrir. MYU by Miss’U, Le Lamentin.">
+<meta property="og:title" content="Mes envies MYU">
+<meta property="og:description" content="Anniversaire, Saint-Valentin, Fête des mères… Voici ce qui me ferait plaisir chez MYU.">
+<meta property="og:image" content="/assets/myu/brand/myu_cover_accueil.webp">
+<meta name="theme-color" content="#0E0E0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root { color-scheme: dark; --black:#0E0E0E; --panel:#171411; --line:#3a3128; --ivory:#F4EFE6; --muted:#bfb4a5; --gold:#C8A96A; --rose:#C9A29A; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--black); color: var(--ivory); }
+body { font: 1rem/1.6 Jost, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { width: min(100% - 32px, 30rem); margin: 0 auto; padding: 18px 0 120px; }
+.serif, h1, h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; }
+header.top { display: flex; align-items: center; gap: 10px; padding: 6px 0 14px; }
+header.top a.back { color: var(--ivory); text-decoration: none; font-size: 1.5rem; line-height: 1; padding: 4px 8px 4px 0; }
+header.top .brand { flex: 1; text-align: center; font-family: "Cormorant Garamond", serif; font-size: 1.15rem; letter-spacing: .02em; }
+header.top .brand small { display: block; font: 500 .62rem/1 Jost, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 18px; }
+.steps i { display: block; height: 2px; background: var(--line); }
+.steps i.on { background: var(--gold); }
+.kicker { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+h1 { font-size: clamp(2.3rem, 10vw, 3rem); line-height: 1.02; margin: .3rem 0 .6rem; }
+h1 em, h2 em { font-style: italic; color: var(--rose); font-weight: 500; }
+p.lead { color: var(--muted); margin: 0 0 1.4rem; }
+label.f { display: block; font-size: .8rem; color: var(--muted); margin: 1rem 0 .35rem; }
+input[type=text], input[type=date] { width: 100%; font: inherit; color: var(--ivory); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; color-scheme: dark; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.occ { display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: .85rem 1rem; margin-top: 8px; cursor: pointer; }
+.occ input[type=checkbox] { appearance: none; width: 22px; height: 22px; border: 1.5px solid var(--muted); border-radius: 50%; margin: 0; flex: none; display: grid; place-items: center; }
+.occ input[type=checkbox]:checked { border-color: var(--gold); background: var(--gold); }
+.occ input[type=checkbox]:checked::after { content: "✓"; color: var(--black); font-size: 13px; font-weight: 700; }
+.occ .t { flex: 1; }
+.occ .t b { display: block; font-weight: 500; }
+.occ .t span { color: var(--muted); font-size: .85rem; }
+.occ.on { border-color: var(--gold); }
+.occ-extra { margin: 6px 0 0 34px; }
+.datehead { display: flex; align-items: center; gap: 14px; padding: 6px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.datehead .d { font-family: "Cormorant Garamond", serif; font-size: 4.2rem; line-height: .9; color: var(--ivory); }
+.datehead .m { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.datehead .o { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.75rem; line-height: 1.1; }
+.pager { display: flex; align-items: center; justify-content: space-between; }
+.pager button { background: none; border: 0; color: var(--ivory); font: inherit; font-size: 1.2rem; padding: 4px 10px; cursor: pointer; }
+.pager button:disabled { opacity: .25; cursor: default; }
+.cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 4px; scrollbar-width: none; }
+.cats button { flex: none; font: inherit; font-size: .82rem; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 99px; padding: .35rem .8rem; cursor: pointer; }
+.cats button.on { color: var(--black); background: var(--ivory); border-color: var(--ivory); }
+.wish { display: grid; grid-template-columns: 78px 1fr 24px; gap: 12px; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px; margin-top: 8px; cursor: pointer; }
+.wish img { width: 78px; height: 78px; object-fit: cover; border-radius: 10px; background: #221c17; display: block; }
+.wish .n { font-family: "Cormorant Garamond", serif; font-size: 1.25rem; line-height: 1.1; }
+.wish .s { color: var(--muted); font-size: .82rem; line-height: 1.35; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wish .p { font-size: .9rem; margin-top: 4px; }
+.wish .c { width: 22px; height: 22px; border: 1.5px solid var(--muted); border-radius: 50%; display: grid; place-items: center; font-size: 13px; }
+.wish.on { border-color: var(--gold); }
+.wish.on .c { background: var(--gold); border-color: var(--gold); color: var(--black); font-weight: 700; }
+.year { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.year .h { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); }
+.year .h b { font-family: "Cormorant Garamond", serif; font-size: 1.15rem; color: var(--ivory); font-weight: 600; }
+.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 10px; text-align: center; font-size: .68rem; color: var(--muted); }
+.months span { display: block; }
+.months i { display: block; height: 18px; margin: 0 auto 4px; width: 14px; border-radius: 3px; border-bottom: 1px solid var(--line); }
+.months .has i { background: var(--rose); border: 0; }
+.months .has.full i { background: var(--gold); }
+.months .has { color: var(--ivory); font-weight: 600; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--black) 30%); }
+.bar .in { width: min(100%, 30rem); margin: 0 auto; display: flex; gap: 8px; }
+.btn { flex: 1; display: block; text-align: center; font: 500 1rem/1 Jost, sans-serif; letter-spacing: .02em; padding: 1rem; border-radius: 4px; border: 1px solid var(--ivory); background: var(--ivory); color: var(--black); text-decoration: none; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--ivory); }
+.btn:disabled { opacity: .35; cursor: default; }
+.err { color: #e49a8f; font-size: .85rem; min-height: 1.2em; margin: .6rem 0 0; }
+.list { margin-top: 14px; }
+.li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.li img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: #221c17; }
+.li .o { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.li .n { font-family: "Cormorant Garamond", serif; font-size: 1.2rem; line-height: 1.15; }
+.li .p { font-size: .85rem; color: var(--muted); }
+.note { color: var(--muted); font-size: .82rem; text-align: center; margin-top: 1rem; }
+/* Vue proche */
+body.gift { background: radial-gradient(ellipse at 50% 0%, #2a2119, var(--black) 70%); }
+.gift-card { background: var(--ivory); color: #1a1714; border-radius: 6px; padding: 1.3rem 1.2rem; margin: 1.4rem 0 1rem; }
+.gift-card .o { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: #6d6155; font-weight: 600; }
+.gift-card .n { font-family: "Cormorant Garamond", serif; font-size: 1.85rem; line-height: 1.1; margin: .35rem 0; font-weight: 600; }
+.gift-card .s { color: #5e554b; font-size: .9rem; }
+.gift-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 4px; margin-bottom: 12px; display: block; background: #e8e0d3; }
+.gift-card .f { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #ddd3c4; margin-top: 12px; padding-top: 10px; font-size: .85rem; color: #5e554b; }
+.gift-card .f b { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; color: #1a1714; }
+.dots { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+.dots i.on { background: var(--gold); }
+.hidden { display: none !important; }
+</style>
+<script src="/myu-catalog.js"></script>
+<script defer src="/myu-tracking.js"></script>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<div class="bar"><div class="in" id="bar"></div></div>
+<script>
+(function () {
+  "use strict";
+  var WA = "596696178587";
+  var MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+  var PHOTO = function (n) { return "/assets/myu/catalogue/" + n + ".webp"; };
+  var IMG = {
+    candy_lips: PHOTO("candy-lips"), velvet_lips: PHOTO("velvet-lips"), aqualips_blush: PHOTO("aqualips"), neutralisation: PHOTO("neutralisation"),
+    powder_brows: PHOTO("powder-brows"), reconstruction_sourcils: PHOTO("powder-brows"), eyeliner_classique: PHOTO("eyeliner-classique"), eyeliner_poudre: PHOTO("eyeliner-poudre"),
+    taches_brunes_visage: PHOTO("taches-visage"), taches_brunes_corps: PHOTO("taches-corps"), vergetures: PHOTO("vergetures"), microneedling: PHOTO("microneedling"),
+    bb_glow: PHOTO("bb-glow"), soins_corps_infrarouge: PHOTO("infrarouge"), soins_led: PHOTO("led"), freckles: "/assets/myu/realisations/freckles-j-plus-8.webp",
+    dermaglow: "/assets/myu/soins/dermaglow-de-myu.webp", smp: PHOTO("smp"), vip: "/assets/myu/studio/vip-soin-visage.webp"
+  };
+  // Envies possibles : le catalogue public (prix plein) + les soins présentés sur l'accueil. Rien d'inventé.
+  var EXTRA = [
+    { key: "dermaglow", label: "DermaGlow de MYU", category: "soins", price: 120, desc: "Hydradermabrasion : peau nettoyée, hydratée et lumineuse." },
+    { key: "hydralips", label: "Hydralips", category: "levres", price: 150, desc: "Le soin des lèvres : hydratation et éclat." },
+    { key: "smp", label: "Tricopigmentation (SMP)", category: "regard", price: 150, priceFrom: true, desc: "Effet rasé net ou illusion de densité, après un diagnostic." },
+    { key: "vip", label: "MYU VIP · Private Experience", category: "offre", price: 60, priceFrom: true, desc: "Un soin en soirée, le dimanche ou un jour férié, rien que pour vous." }
+  ];
+  var SKIP = { conseil: 1, modele_myu: 1, consultation_camouflage: 1 };
+  var CATALOG = (window.MYU_CATALOG || []).filter(function (s) { return !SKIP[s.key] && s.price != null; }).concat(EXTRA);
+  var CATS = [["all", "Tout"], ["soins", "Soins"], ["levres", "Lèvres"], ["regard", "Sourcils & regard"], ["offre", "Expérience"]];
+  var find = function (k) { for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].key === k) return CATALOG[i]; return null; };
+  var price = function (s) { return s ? (s.priceFrom ? "dès " : "") + s.price + " €" : ""; };
+  var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  var ymd = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+  var parse = function (s) { var p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2], 12); };
+  var fmt = function (s, o) { return parse(s).toLocaleDateString("fr-FR", o || { day: "numeric", month: "long", year: "numeric" }); };
+
+  // Prochaine occurrence de chaque fête (Fête des mères et des pères : dates françaises, valables en Martinique).
+  function nextDate(fn) { var today = new Date(); today.setHours(0, 0, 0, 0); for (var y = today.getFullYear(); y < today.getFullYear() + 3; y++) { var d = fn(y); if (d >= today) return d; } return fn(today.getFullYear() + 1); }
+  function lastSunday(y, m) { var d = new Date(y, m + 1, 0, 12); d.setDate(d.getDate() - d.getDay()); return d; }
+  function nthSunday(y, m, n) { var d = new Date(y, m, 1, 12); d.setDate(1 + ((7 - d.getDay()) % 7) + 7 * (n - 1)); return d; }
+  function easter(y) { var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mo - 1, da, 12); }
+  function mothersDay(y) { var d = lastSunday(y, 4), pent = easter(y); pent.setDate(pent.getDate() + 49); if (ymd(d) === ymd(pent)) d = nthSunday(y, 5, 1); return d; }
+  var OCCASIONS = [
+    { id: "anniv", label: "Mon anniversaire", short: "son anniversaire", custom: "date" },
+    { id: "valentin", label: "Saint-Valentin", short: "la Saint-Valentin", date: function () { return nextDate(function (y) { return new Date(y, 1, 14, 12); }); } },
+    { id: "meres", label: "Fête des mères", short: "la Fête des mères", date: function () { return nextDate(mothersDay); } },
+    { id: "peres", label: "Fête des pères", short: "la Fête des pères", date: function () { return nextDate(function (y) { return nthSunday(y, 5, 3); }); } },
+    { id: "noel", label: "Noël", short: "Noël", date: function () { return nextDate(function (y) { return new Date(y, 11, 25, 12); }); } },
+    { id: "autre", label: "Une autre occasion", short: "", custom: "label" }
+  ];
+  var occ = function (id) { for (var i = 0; i < OCCASIONS.length; i++) if (OCCASIONS[i].id === id) return OCCASIONS[i]; return null; };
+
+  // Le lien partagé porte la liste elle-même (#e=…) : rien n'est enregistré sur un serveur.
+  function encode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function decode(s) { try { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
+  var store = { get: function () { try { return JSON.parse(localStorage.getItem("myu:envies")) || null; } catch (e) { return null; } }, set: function (v) { try { localStorage.setItem("myu:envies", JSON.stringify(v)); } catch (e) {} } };
+
+  var $app = document.getElementById("app"), $bar = document.getElementById("bar");
+  var S = store.get() || { name: "", picks: {}, birthday: "", other: { label: "", date: "" }, wishes: {} };
+  var view = { step: 1, page: 0, cat: "all", gift: 0 };
+
+  function dates() { // occasions choisies, dans l'ordre du calendrier
+    var out = [];
+    OCCASIONS.forEach(function (o) {
+      if (!S.picks[o.id]) return;
+      var d = null, label = o.label, short = o.short;
+      if (o.id === "anniv") { if (S.birthday) { var b = parse(S.birthday); d = nextDate(function (y) { return new Date(y, b.getMonth(), b.getDate(), 12); }); } }
+      else if (o.id === "autre") { if (S.other.date) d = parse(S.other.date); label = S.other.label || o.label; short = S.other.label || "cette occasion"; }
+      else d = o.date();
+      if (d) out.push({ id: o.id, label: label, short: short, date: ymd(d) });
+    });
+    return out.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  }
+  function yearStrip(list, wishes, title) {
+    var by = {}; list.forEach(function (x) { var m = parse(x.date).getMonth(); by[m] = by[m] || { full: false }; if (wishes[x.id]) by[m].full = true; });
+    var n = list.filter(function (x) { return wishes[x.id]; }).length;
+    return '<div class="year"><div class="h"><b>' + esc(title) + "</b><span>" + n + " envie" + (n > 1 ? "s" : "") + " sur " + list.length + '</span></div><div class="months">' +
+      MONTHS.map(function (l, i) { var h = by[i]; return '<span class="' + (h ? "has" + (h.full ? " full" : "") : "") + '"><i></i>' + l + "</span>"; }).join("") + "</div></div>";
+  }
+  function head(step) {
+    return '<header class="top"><a class="back" href="' + (step > 1 ? "#" : "/") + '" data-back aria-label="Retour">‹</a><div class="brand">MYU by Miss’U<small>The Art of Glow</small></div><span style="width:22px"></span></header>' +
+      '<div class="steps">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= step ? "on" : "") + '"></i>'; }).join("") + "</div>";
+  }
+  function save() { store.set(S); }
+
+  // Étape 1 : prénom et dates
+  function step1() {
+    $app.innerHTML = head(1) + '<div class="kicker">Étape 1 · Mes dates</div><h1>Mes <em>envies</em> MYU</h1>' +
+      '<p class="lead">Choisissez les moments où vous aimeriez être chouchouté·e, puis le soin qui vous ferait plaisir. Vos proches recevront un lien : ils sauront enfin quoi vous offrir.</p>' +
+      '<label class="f" for="nm">Votre prénom</label><input id="nm" type="text" maxlength="30" autocomplete="given-name" value="' + esc(S.name) + '" placeholder="Léa">' +
+      '<label class="f">Vos dates</label>' +
+      OCCASIONS.map(function (o) {
+        var on = !!S.picks[o.id], sub = o.date ? fmt(ymd(o.date()), { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : o.custom === "date" ? "Indiquez votre date de naissance" : "Diplôme, pendaison de crémaillère, une victoire…";
+        var extra = "";
+        if (o.id === "anniv") extra = '<div class="occ-extra' + (on ? "" : " hidden") + '"><input type="date" id="bd" value="' + esc(S.birthday) + '" aria-label="Date d’anniversaire"></div>';
+        if (o.id === "autre") extra = '<div class="occ-extra' + (on ? "" : " hidden") + '"><input type="text" id="ol" maxlength="40" placeholder="Nom de l’occasion" value="' + esc(S.other.label) + '" aria-label="Nom de l’occasion"><input type="date" id="od" style="margin-top:6px" value="' + esc(S.other.date) + '" aria-label="Date de l’occasion"></div>';
+        return '<label class="occ' + (on ? " on" : "") + '"><input type="checkbox" data-occ="' + o.id + '"' + (on ? " checked" : "") + '><span class="t"><b>' + esc(o.label) + "</b><span>" + esc(sub) + "</span></span></label>" + extra;
+      }).join("") + '<p class="err" id="err"></p>';
+    $bar.innerHTML = '<button class="btn" data-go="2">Choisir mes envies</button>';
+  }
+  // Étape 2 : une envie par date
+  function step2() {
+    var L = dates(); if (!L.length) { view.step = 1; return render(); }
+    view.page = Math.min(view.page, L.length - 1);
+    var x = L[view.page], d = parse(x.date), sel = S.wishes[x.id];
+    var items = CATALOG.filter(function (s) { return view.cat === "all" || s.category === view.cat; });
+    $app.innerHTML = head(2) + '<div class="pager"><span class="kicker">Étape 2 · Mes envies</span><span><button data-page="-1"' + (view.page ? "" : " disabled") + ' aria-label="Date précédente">‹</button><span class="kicker">' + (view.page + 1) + " / " + L.length + '</span><button data-page="1"' + (view.page < L.length - 1 ? "" : " disabled") + ' aria-label="Date suivante">›</button></span></div>' +
+      '<div class="datehead"><div class="d">' + d.getDate() + '</div><div><div class="m">' + esc(d.toLocaleDateString("fr-FR", { month: "long", year: "numeric" })) + '</div><div class="o">' + esc(x.label) + "</div></div></div>" +
+      '<div class="cats">' + CATS.map(function (c) { return '<button data-cat="' + c[0] + '" class="' + (view.cat === c[0] ? "on" : "") + '">' + c[1] + "</button>"; }).join("") + "</div>" +
+      items.map(function (s) {
+        return '<button class="wish' + (sel === s.key ? " on" : "") + '" data-wish="' + s.key + '" aria-pressed="' + (sel === s.key) + '"><img src="' + esc(IMG[s.key] || "/assets/myu/brand/myu_cover_accueil.webp") + '" alt="" loading="lazy"><span><div class="n">' + esc(s.label) + '</div><div class="s">' + esc(s.desc) + '</div><div class="p">' + price(s) + '</div></span><span class="c">' + (sel === s.key ? "✓" : "") + "</span></button>";
+      }).join("") + yearStrip(L, S.wishes, "Mon année");
+    $bar.innerHTML = '<button class="btn" data-go="3"' + (L.some(function (y) { return S.wishes[y.id]; }) ? "" : " disabled") + ">Découvrir mon calendrier</button>";
+  }
+  function payload() { var L = dates().filter(function (x) { return S.wishes[x.id]; }); return { n: S.name.trim(), w: L.map(function (x) { return { o: x.short, l: x.label, d: x.date, k: S.wishes[x.id] }; }) }; }
+  function shareUrl() { return location.origin + "/envies.html#e=" + encode(payload()); }
+  // Étape 3 : le calendrier et le lien à envoyer
+  function step3() {
+    var P = payload(), L = dates();
+    $app.innerHTML = head(3) + '<div class="kicker">Étape 3 · Mon calendrier</div><h1>Mon année <em>glow</em></h1><p class="lead">Envoyez ce lien à vos proches. Ils verront vos envies, date par date, et pourront les offrir directement à MYU.</p>' +
+      yearStrip(L, S.wishes, "Mon année") + '<div class="list">' + P.w.map(function (w) { var s = find(w.k); return '<div class="li"><img src="' + esc(IMG[w.k] || "") + '" alt=""><div><div class="o">' + esc(fmt(w.d, { day: "numeric", month: "long" })) + " · " + esc(w.l) + '</div><div class="n">' + esc(s ? s.label : w.k) + '</div><div class="p">' + price(s) + "</div></div></div>"; }).join("") + "</div>" +
+      '<p class="note">Aucun paiement en ligne : vos proches réservent leur cadeau avec MYU, qui vous remet une carte cadeau.</p>';
+    $bar.innerHTML = '<button class="btn ghost" data-copy>Copier le lien</button><button class="btn" data-share>Envoyer à mes proches</button>';
+  }
+  // Vue des proches : « Léa aimerait recevoir cette envie pour… »
+  function giftView(P) {
+    document.body.classList.add("gift");
+    var W = P.w.filter(function (w) { return find(w.k); }); if (!W.length) { $app.innerHTML = '<p class="lead" style="margin-top:3rem">Ce lien n’est plus valable.</p>'; $bar.innerHTML = '<a class="btn" href="/">Découvrir MYU</a>'; return; }
+    view.gift = Math.min(view.gift, W.length - 1);
+    var w = W[view.gift], s = find(w.k), who = P.n || "Votre proche", occ2 = w.o || "cette occasion";
+    $app.innerHTML = '<header class="top"><div class="brand" style="text-align:left">MYU by Miss’U<small>The Art of Glow</small></div><span class="kicker">Une envie de ' + esc(who) + "</span></header>" +
+      '<h1 style="margin-top:1.6rem">' + esc(who) + " aimerait recevoir <em>cette envie</em> pour " + esc(occ2) + ".</h1>" +
+      '<div class="gift-card"><img src="' + esc(IMG[w.k] || "") + '" alt=""><div class="o">Le ' + esc(fmt(w.d)) + '</div><div class="n">' + esc(s.label) + '</div><div class="s">' + esc(s.desc) + '</div><div class="f"><span>MYU · Le Lamentin</span><b>' + price(s) + "</b></div></div>" +
+      (W.length > 1 ? '<div class="pager"><button data-gift="-1"' + (view.gift ? "" : " disabled") + ' aria-label="Envie précédente">‹</button><div class="dots">' + W.map(function (_, i) { return '<i class="' + (i === view.gift ? "on" : "") + '"></i>'; }).join("") + '</div><button data-gift="1"' + (view.gift < W.length - 1 ? "" : " disabled") + ' aria-label="Envie suivante">›</button></div>' : "") +
+      '<p class="note">MYU prépare une carte cadeau au nom de ' + esc(who) + ", à remettre le jour J. Le règlement se fait directement avec MYU.</p>" +
+      '<p class="note"><a href="/envies.html" style="color:var(--gold)">Créer mes propres envies</a></p>';
+    var msg = "Bonjour MYU ✨ Je voudrais offrir à " + who + " la carte cadeau « " + s.label + " » (" + price(s) + ") pour " + occ2 + " (" + fmt(w.d) + "). Comment faire ?";
+    $bar.innerHTML = '<a class="btn" href="https://wa.me/' + WA + "?text=" + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Offrir cette envie</a>';
+  }
+  function render() {
+    var m = /#e=([\w-]+)/.exec(location.hash);
+    if (m) { var P = decode(m[1]); if (P && P.w) return giftView(P); }
+    document.body.classList.remove("gift");
+    if (view.step === 1) step1(); else if (view.step === 2) step2(); else step3();
+    window.scrollTo(0, 0);
+  }
+  function check1() {
+    var err = document.getElementById("err");
+    if (!S.name.trim()) return err.textContent = "Indiquez votre prénom : vos proches le verront.", false;
+    if (!dates().length) return err.textContent = "Choisissez au moins une date (et renseignez-la si besoin).", false;
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-go],[data-back],[data-page],[data-cat],[data-wish],[data-copy],[data-share],[data-gift]"); if (!el) return;
+    var d = el.dataset;
+    if (d.back !== undefined) { if (view.step > 1) { e.preventDefault(); view.step--; render(); } return; }
+    if (d.go) { if (view.step === 1 && !check1()) return; view.step = +d.go; view.page = 0; render(); return; }
+    if (d.page) { view.page += +d.page; render(); return; }
+    if (d.gift) { view.gift += +d.gift; render(); return; }
+    if (d.cat) { view.cat = d.cat; var y = window.scrollY; step2(); window.scrollTo(0, y); return; }
+    if (d.wish) { var L = dates(), x = L[view.page]; S.wishes[x.id] = S.wishes[x.id] === d.wish ? null : d.wish; save();
+      if (S.wishes[x.id] && view.page < L.length - 1) { setTimeout(function () { view.page++; view.cat = "all"; render(); }, 280); }
+      var y2 = window.scrollY; step2(); window.scrollTo(0, y2); return; }
+    if (d.copy !== undefined) { var u = shareUrl(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { el.textContent = "Lien copié ✓"; }, function () { prompt("Copiez ce lien :", u); }); return; }
+    if (d.share !== undefined) { var url = shareUrl(), txt = "Mes envies MYU ✨ Si tu cherches une idée de cadeau pour moi, tout est ici :";
+      if (navigator.share) navigator.share({ title: "Mes envies MYU", text: txt, url: url }).catch(function () {});
+      else window.open("https://wa.me/?text=" + encodeURIComponent(txt + " " + url), "_blank", "noopener");
+    }
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.dataset.occ) { S.picks[t.dataset.occ] = t.checked; save(); var y = window.scrollY; step1(); window.scrollTo(0, y); var f = t.checked && document.getElementById(t.dataset.occ === "anniv" ? "bd" : t.dataset.occ === "autre" ? "ol" : ""); if (f) f.focus(); }
+    if (t.id === "bd") { S.birthday = t.value; save(); }
+    if (t.id === "od") { S.other.date = t.value; save(); }
+  });
+  document.addEventListener("input", function (e) {
+    if (e.target.id === "nm") { S.name = e.target.value; save(); }
+    if (e.target.id === "ol") { S.other.label = e.target.value; save(); }
+  });
+  window.addEventListener("hashchange", render);
+  render();
+})();
+</script>
+</body>
+</html>
