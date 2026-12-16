@@ -1110,8 +1110,12 @@ function AvisClientes() {
     <section className="myu-avis" id="myu-avis">
       <div className="myu-section-kicker">AVIS CLIENTES</div>
       <h2>Elles et ils <em>en parlent</em></h2>
-      <p>{n ? `${avg} / 5 · ${n} avis vérifié${n > 1 ? "s" : ""} par MYU` : "Les premiers avis MYU arrivent. Vous avez vécu votre moment MYU ? Racontez-le."}</p>
-      {n > 0 && <div className="myu-avis-grid">
+      <p>{n ? `${avg} / 5 · ${n} avis vérifié${n > 1 ? "s" : ""} par MYU` : "Vous avez vécu votre moment MYU ? Racontez-le."}</p>
+      <div className="myu-avis-grid">
+        <figure className="myu-avis-card">
+          <blockquote>Une professionnelle passionnée, accueillante et qui sait vous mettre immédiatement en confiance. Un travail au top, je suis ravie du résultat ! 😍 Je recommande à 100 % !</blockquote>
+          <figcaption>Blandine · Témoignage partagé en story WhatsApp</figcaption>
+        </figure>
         {avis.slice(0, 6).map((a, i) => (
           <figure key={i} className="myu-avis-card">
             <div className="myu-avis-stars">{"★★★★★".slice(0, a.note)}</div>
@@ -1119,7 +1123,7 @@ function AvisClientes() {
             <figcaption>{a.prenom} · {a.prestation}</figcaption>
           </figure>
         ))}
-      </div>}
+      </div>
       <a href="/avis" className="myu-secondary">Laisser un avis <span>→</span></a>
     </section>
   );
