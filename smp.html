@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tricopigmentation (SMP) — Demande de diagnostic · MYU by Miss'U</title>
-<meta name="description" content="Tricopigmentation (SMP) disponible chez MYU by Miss'U en Martinique. Demandez votre diagnostic personnalisé : 30 €, compris dans votre acompte si vous réservez.">
+<meta name="description" content="Tricopigmentation (SMP) chez MYU by Miss'U en Martinique : parcours de 3 ou 6 séances, prix de lancement jusqu'au 31 décembre. Demandez votre diagnostic personnalisé : 30 €, compris dans votre acompte si vous réservez.">
 <meta name="robots" content="index,follow">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -42,6 +42,17 @@
   .femmes video{width:100%;aspect-ratio:9/16;border-radius:14px;border:1px solid #3a3226;background:#000;margin-bottom:14px;display:block}
   .femmes .sim{font-size:11.5px;color:var(--gris);font-style:italic}
   footer{margin-top:36px;text-align:center;font-size:12px;letter-spacing:3px;color:var(--or)}
+  .tarifs{margin:4px 0 28px;border:1px solid #3a3226;border-radius:16px;padding:18px 16px}
+  .tarifs .tag{margin-bottom:6px}
+  .tarifs h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;line-height:1.15;margin-bottom:4px}
+  .tarifs .periode{font-size:12.5px;color:var(--or-clair);margin-bottom:12px}
+  .tarifs table{width:100%;border-collapse:collapse;font-size:14px}
+  .tarifs th{font-weight:500;color:var(--gris);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;text-align:right;padding:6px 0;border-bottom:1px solid var(--or)}
+  .tarifs th:first-child,.tarifs td:first-child{text-align:left}
+  .tarifs td{padding:10px 0;border-bottom:1px solid #3a3226;text-align:right}
+  .tarifs td b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:19px;color:var(--ivoire)}
+  .tarifs .mention{font-size:12.5px;color:var(--gris);margin-top:12px;line-height:1.5}
+  .tarifs .suite{font-size:12.5px;color:var(--gris);margin-top:8px}
 </style>
 <script defer src="/myu-tracking.js"></script></head>
 <body>
@@ -56,7 +67,45 @@
     <p class="intro">Première étape : un diagnostic personnalisé. Dites-nous en 30 secondes ce qui vous intéresse, MYU vous recontacte.</p>
     <a class="wa" href="/book.html?service=tricopigmentation" style="background:var(--or-clair);color:#17120e;font-weight:600">Voir les créneaux de tricopigmentation</a>
     <a class="wa" href="https://wa.me/596696178587?text=SMP" target="_blank" rel="noopener noreferrer">Plus rapide : écrire « SMP » sur WhatsApp</a>
-    <span class="badge">À partir de 150 € · Aucun paiement pour la demande</span>
+    <span class="badge">Prix de lancement · Aucun paiement pour la demande</span>
+
+    <section class="tarifs" aria-labelledby="tarifs-titre">
+      <div class="tag">TARIFS · PARCOURS COMPLETS</div>
+      <div data-smp-periode="lancement">
+        <h2 id="tarifs-titre">Prix de lancement</h2>
+        <p class="periode">Jusqu'au 31 décembre 2026</p>
+        <table>
+          <thead><tr><th scope="col">Zone</th><th scope="col">3 séances</th><th scope="col">6 séances</th></tr></thead>
+          <tbody>
+            <tr><td>Contour / hairline</td><td><b>350 €</b></td><td><b>600 €</b></td></tr>
+            <tr><td>Demi-tête</td><td><b>450 €</b></td><td><b>750 €</b></td></tr>
+            <tr><td>Tête entière</td><td><b>750 €</b></td><td><b>1 250 €</b></td></tr>
+          </tbody>
+        </table>
+        <p class="suite">À partir du 1er janvier 2027 : 500 €, 750 € et 950 € le parcours de 3 séances.</p>
+      </div>
+      <div data-smp-periode="2027" hidden>
+        <h2>Tarifs</h2>
+        <p class="periode">Prix par parcours complet</p>
+        <table>
+          <thead><tr><th scope="col">Zone</th><th scope="col">3 séances</th><th scope="col">6 séances</th></tr></thead>
+          <tbody>
+            <tr><td>Contour / hairline</td><td><b>500 €</b></td><td><b>850 €</b></td></tr>
+            <tr><td>Demi-tête</td><td><b>750 €</b></td><td><b>1 250 €</b></td></tr>
+            <tr><td>Tête entière</td><td><b>950 €</b></td><td><b>1 600 €</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mention">Possibilité de payer en plusieurs fois, au rythme des séances. Diagnostic personnalisé : 30 €, compris dans votre acompte si vous réservez.</p>
+    </section>
+    <script>
+      (function(){
+        if (new Date() >= new Date("2027-01-01T00:00:00-04:00")) {
+          var a=document.querySelector('[data-smp-periode="lancement"]'), b=document.querySelector('[data-smp-periode="2027"]');
+          if (a) a.hidden=true; if (b){ b.hidden=false; b.querySelector('h2').id='tarifs-titre'; if (a) a.querySelector('h2').removeAttribute('id'); }
+        }
+      })();
+    </script>
 
     <section class="femmes" aria-labelledby="femmes-titre">
       <div class="tag">POUR LES FEMMES</div>

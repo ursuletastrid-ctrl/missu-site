@@ -119,7 +119,7 @@ body.gift { background: radial-gradient(ellipse at 50% 0%, #2a2119, var(--black)
   var EXTRA = [
     { key: "dermaglow", label: "DermaGlow de MYU", category: "soins", price: 120, desc: "Hydradermabrasion : peau nettoyée, hydratée et lumineuse." },
     { key: "hydralips", label: "Hydralips", category: "levres", price: 150, desc: "Le soin des lèvres : hydratation et éclat." },
-    { key: "smp", label: "Tricopigmentation (SMP)", category: "regard", price: 150, priceFrom: true, desc: "Effet rasé net ou illusion de densité, après un diagnostic." },
+    { key: "smp", label: "Tricopigmentation (SMP)", category: "regard", price: (new Date() < new Date("2027-01-01T00:00:00-04:00") ? 350 : 500), priceFrom: true, desc: "Parcours de 3 ou 6 séances. Effet rasé net ou illusion de densité, après un diagnostic." },
     { key: "vip", label: "MYU VIP · Private Experience", category: "offre", price: 60, priceFrom: true, desc: "Un soin en soirée, le dimanche ou un jour férié, rien que pour vous." }
   ];
   var SKIP = { conseil: 1, modele_myu: 1, consultation_camouflage: 1 };

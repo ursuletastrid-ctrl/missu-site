@@ -295,7 +295,8 @@ h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif}
 <li><b>2</b><span>MYU vous recontacte pour un diagnostic personnalisé.</span></li>
 <li><b>3</b><span>On fixe votre rendez-vous ensemble. Le tarif exact vous est confirmé lors de l'échange.</span></li>
 </ol>
-<p class="price"><b>À partir de 150 €</b> — le tarif dépend de l'étendue de la zone. Un acompte sécurisé via SumUp confirme votre rendez-vous, le solde se règle lors de la séance.</p>
+<p class="price"><b data-smp-prix>Prix de lancement : dès 350 €</b> le parcours de 3 séances, <span data-smp-fin>jusqu'au 31 décembre</span>. Le tarif dépend de l'étendue de la zone. Possibilité de payer en plusieurs fois, au rythme des séances. Un acompte sécurisé via SumUp confirme votre rendez-vous.</p>
+<script>(function(){if(new Date()>=new Date("2027-01-01T00:00:00-04:00")){var p=document.querySelector("[data-smp-prix]");if(p)p.textContent="Dès 500 €";var f=document.querySelector("[data-smp-fin]");if(f)f.textContent="ou dès 850 € pour 6 séances";}})();</script>
 <a class="cta" href="https://wa.me/596696178587?text=SMP" target="_blank" rel="noopener noreferrer">ÉCRIRE « SMP » SUR WHATSAPP →</a>
 <a class="cta2" href="/smp.html">Ou remplir ma demande de diagnostic</a>
 <p class="note">Besoin d'un accompagnement du cuir chevelu, des sourcils ou de la barbe ? Pas de miracle, un processus : un bilan d'abord, puis une approche progressive, sans promesse de repousse. <a href="https://wa.me/596696178587?text=BILAN" target="_blank" rel="noopener noreferrer">Écrivez « BILAN »</a>.</p>
@@ -454,7 +455,7 @@ document.addEventListener('DOMContentLoaded', function () {
   };
   const extra = [
     { category: 'levres', label: 'Hydralips', price: 150, href: '/hydralips.html', image: photo('aqualips') },
-    { category: 'regard', label: 'Tricopigmentation (SMP)', price: 150, priceFrom: true, href: '/smp.html', image: photo('smp') },
+    { category: 'regard', label: 'Tricopigmentation (SMP)', priceLabel: (new Date() < new Date('2027-01-01T00:00:00-04:00') ? 'Lancement : dès 350 € · 3 séances' : 'Dès 500 € · 3 séances'), href: '/smp.html', image: photo('smp') },
     { category: 'offre', label: 'MYU VIP', priceLabel: 'Supplément à partir de 60 €', href: '/vip.html', image: '/assets/myu/studio/vip-soin-visage.webp' }
   ];
   const categories = {

@@ -1172,7 +1172,7 @@ const TARIF_OVERRIDES = {
 const TARIF_EXTRA = [
   { key: "dermaglow", category: "soins", label: "DermaGlow de MYU", priceLabel: "120 € · environ 1 h", desc: "Hydradermabrasion : peau nettoyée, hydratée et lumineuse. Diagnostic de peau compris.", href: "/soin-visage.html", book: "/soin-visage.html", image: "/assets/myu/soins/dermaglow-de-myu.webp" },
   { key: "hydralips", category: "levres", label: "Hydralips", price: 150, desc: "Le soin des lèvres : hydratation et éclat.", href: "/hydralips.html", book: "/hydralips.html", image: TARIF_PHOTO("aqualips") },
-  { key: "smp", category: "regard", label: "Tricopigmentation (SMP)", price: 150, priceFrom: true, desc: "Effet rasé net ou illusion de densité, après un diagnostic sans engagement.", href: "/smp.html", book: "/smp.html", image: TARIF_PHOTO("smp") },
+  { key: "smp", category: "regard", label: "Tricopigmentation (SMP)", price: (new Date() < new Date("2027-01-01T00:00:00-04:00") ? 350 : 500), priceFrom: true, desc: "Parcours de 3 ou 6 séances. Effet rasé net ou illusion de densité, après un diagnostic personnalisé.", href: "/smp.html", book: "/smp.html", image: TARIF_PHOTO("smp") },
   { key: "vip", category: "offre", label: "MYU VIP · Private Experience", priceLabel: "Supplément dès 60 €", desc: "Vos soins en soirée, le dimanche ou les jours fériés.", href: "/vip.html", book: "/vip.html", image: "/assets/myu/studio/vip-soin-visage.webp" },
 ];
 const TARIF_CATEGORIES = [
@@ -1350,7 +1350,7 @@ function HomeStep({ onStart, onOpenPrivacy, majorConfirmed, onToggleMajor, onAdm
         <div>
           <div className="myu-section-kicker">POUR LES HOMMES · ET LES FEMMES</div>
           <h2>Tricopigmentation (SMP)</h2>
-          <p>Effet rasé net ou illusion de densité. La SMP ne fait pas repousser les cheveux : elle redessine visuellement la densité. À partir de 150 €, après un diagnostic personnalisé sans engagement.</p>
+          <p>Effet rasé net ou illusion de densité. La SMP ne fait pas repousser les cheveux : elle redessine visuellement la densité. {new Date() < new Date("2027-01-01T00:00:00-04:00") ? "Prix de lancement jusqu'au 31 décembre : dès 350 € le parcours de 3 séances." : "Dès 500 € le parcours de 3 séances."} Possibilité de payer en plusieurs fois, au rythme des séances.</p>
           <a href="/smp.html" className="myu-secondary">Découvrir la SMP <span>→</span></a>
         </div>
       </section>
