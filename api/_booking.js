@@ -175,11 +175,30 @@ async function loadSettings(admin) {
   return s;
 }
 
+// Acomptes à date (19/12/2026) : la SMP suit sa grille de prix. Acompte = 50 % du
+// parcours de 3 séances le moins cher (contour / hairline) :
+// prix de lancement 350 € → 175 € jusqu'au 31/12/2026, puis 500 € → 250 € dès le 1er janvier 2027.
+// Prioritaire sur la valeur en base pour ces prestations uniquement.
+const DEPOSIT_SCHEDULE = {
+  tricopigmentation: [
+    { from: "2027-01-01T00:00:00-04:00", amount: 250 },
+    { from: "2026-12-19T00:00:00-04:00", amount: 175 },
+  ],
+};
+function applyDepositSchedule(row, now = new Date()) {
+  if (!row) return row;
+  const steps = DEPOSIT_SCHEDULE[row.type_prestation];
+  if (!steps) return row;
+  const step = steps.find((s) => now >= new Date(s.from));
+  return step ? { ...row, deposit_amount: step.amount } : row;
+}
+
 async function loadPrestation(admin, typePrestation) {
   const { data, error } = await admin.from("prestations_reservation").select("*").eq("type_prestation", typePrestation).maybeSingle();
   if (error) throw error;
   if (!data || !data.active) throw httpError(400, "Cette prestation n'est pas disponible à la réservation en ligne.");
-  return { ...data, duree_minutes: Number(data.duree_minutes) || 180, deposit_amount: Number(data.deposit_amount) || 0 };
+  const row = applyDepositSchedule(data);
+  return { ...row, duree_minutes: Number(row.duree_minutes) || 180, deposit_amount: Number(row.deposit_amount) || 0 };
 }
 
 // ------------------------------------------------------------------
@@ -687,7 +706,7 @@ function clean(v, max = 120) {
 module.exports = {
   isPublicHoliday, isVipOnlyDay, TZ, SITE_ORIGIN, APPS_SCRIPT_URL, DEFAULT_SETTINGS, SERVICE_LABELS, STATUT_LABELS, PAYMENT_LABELS,
   httpError, serviceLabel, zoned, localToDate, addDaysStr, todayLocal, longDateFmt, DATE_RE, TIME_RE,
-  loadSettings, loadPrestation, fetchCalendarBusy, sumupGetCheckout, sumupDeactivate, checkoutIsPaid, checkoutMatches,
+  loadSettings, loadPrestation, applyDepositSchedule, fetchCalendarBusy, sumupGetCheckout, sumupDeactivate, checkoutIsPaid, checkoutMatches,
   loadBlocked, getRdv, rpc, reconcilePayment, releaseHoldSafely, releaseExpiredHolds,
   computeSlots, remainingLimitedPlaces, validateBookingInput, assertSlotBookable, assertRangeFree, createHold, startPayment,
   bookingView, loadProfile, syncBookingExternal, retryPendingSyncs, requestBody, clean, overlaps,

@@ -303,7 +303,7 @@ async function catalogue(admin) {
   const { data, error } = await admin.from("prestations_reservation")
     .select("type_prestation,deposit_amount,is_limited_offer,active,duree_minutes").eq("active", true);
   if (error) throw error;
-  const prestations = (data || [])
+  const prestations = (data || []).map((p) => B.applyDepositSchedule(p))
     .filter((p) => !p.is_limited_offer && Number(p.deposit_amount) > 0) // sans acompte = pas d'expérience privée
     .map((p) => ({
       type: p.type_prestation, label: B.serviceLabel(p.type_prestation),

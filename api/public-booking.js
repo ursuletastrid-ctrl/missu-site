@@ -29,7 +29,7 @@ module.exports = async function handler(req, res) {
       const { data, error } = await admin.from("prestations_reservation")
         .select("type_prestation,deposit_amount,is_limited_offer,available_slots,active,duree_minutes").eq("active", true);
       if (error) throw error;
-      const publicCatalog = data || [];
+      const publicCatalog = (data || []).map((p) => B.applyDepositSchedule(p));
       return res.status(200).json({ success: true, data: publicCatalog, lieux: settings.lieux });
     } catch (e) {
       console.error("[public-booking] lecture catalogue :", e.message);
