@@ -987,7 +987,7 @@ function StepHeader({ onBack, title, subtitle }) {
 const MYU_WA = "https://wa.me/596696178587?text=";
 const XMAS_OFFERS = [
   { text: <><b>Cartes cadeaux MYU</b> · offrez du glow, jusqu'au 24 décembre</>, cta: "Commander", href: MYU_WA + encodeURIComponent("Bonjour MYU ✨ J'aimerais offrir une carte cadeau MYU pour Noël.") },
-  { text: <><b>BB Glow & Aqua Hydro</b> · votre peau prête pour les fêtes, à réserver avant le 15 décembre</>, cta: "Réserver", href: "/book.html" },
+  { text: <><b>BB Glow & Aqua Hydro</b> · votre peau prête pour les fêtes</>, cta: "Acheter", href: "/book.html" },
   { text: <><b>Offre modèle à 160 €</b> · 2 places seulement en décembre</>, cta: "Je candidate", href: MYU_WA + encodeURIComponent("Bonjour MYU ✨ Je suis intéressée par une place modèle en décembre.") },
 ];
 // Black Friday 2026 : −20 % sur toutes les prestations, du 27 au 30 novembre (affichage jusqu'au 30/11 inclus)
@@ -1272,7 +1272,8 @@ function HomeStep({ onStart, onOpenPrivacy, majorConfirmed, onToggleMajor, onAdm
           <h1>Révélez votre beauté.<br/><em>À votre manière.</em></h1>
           <p>Maquillage permanent et soins du visage, pensés pour sublimer vos traits et respecter votre singularité.</p>
           <div className="myu-hero-actions">
-            <button type="button" className="myu-primary" onClick={goStart}>Commencer mon parcours <ChevronRight size={17}/></button>
+            <a href="/book.html" className="myu-primary" style={{ textDecoration: "none" }}>Acheter un soin <ChevronRight size={17}/></a>
+            <button type="button" className="myu-secondary" style={{ background: "none", borderWidth: "0 0 1px", padding: "0 0 5px", fontFamily: FONT_BODY, cursor: "pointer" }} onClick={goStart}>Commencer mon parcours</button>
             <a href="#myu-prestations" className="myu-secondary">Voir les prestations et les prix <span>↓</span></a>
           </div>
           <div className="myu-hero-note"><ShieldCheck size={15}/> Chaque projet commence par un échange et un pré-diagnostic.</div>
