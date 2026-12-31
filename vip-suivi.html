@@ -100,7 +100,7 @@ function render(d,msg){
   }
   if(d.statut==='refuse'||d.statut==='annule'||d.statut==='expire'){
     h+='<p class="sub" style="margin:0">'+(d.statut==='expire'?'Le créneau n\'a pas été confirmé à temps et a été libéré. ':'')+'Vous pouvez faire une nouvelle demande ou réserver un créneau classique.</p>';
-    h+='<a class="btn" href="/vip.html">Nouvelle demande VIP</a><a class="btn btn-ghost" href="/book.html">Réserver un créneau classique</a>';
+    h+='<a class="btn" href="/vip.html">Nouvelle demande VIP</a><a class="btn btn-ghost" href="https://zaleo.app/r/myu">Réserver un créneau classique</a>';
   }
   if(d.peutAnnuler){h+='<button id="btnCancel" type="button" class="btn-ghost">Annuler ma demande</button>'}
   h+='<button id="btnRefresh" type="button" class="btn-ghost">Actualiser</button>';

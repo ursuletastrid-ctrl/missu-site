@@ -75,7 +75,7 @@ if (service && fiche) {
   document.getElementById("service-description").textContent = fiche[0];
   document.getElementById("service-details").textContent = fiche[1];
   document.getElementById("service-price").textContent = window.myuFormatPrice(service);
-  document.getElementById("book").href = "/book.html?service=" + encodeURIComponent(key);
+  document.getElementById("book").href = "https://zaleo.app/r/myu";
   document.getElementById("mark").src = "/assets/myu/brand/" + mark + ".webp";
 
   const visual = document.getElementById("visual");

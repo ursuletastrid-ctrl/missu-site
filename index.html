@@ -987,7 +987,7 @@ function StepHeader({ onBack, title, subtitle }) {
 const MYU_WA = "https://wa.me/596696178587?text=";
 const XMAS_OFFERS = [
   { text: <><b>Cartes cadeaux MYU</b> · offrez du glow, jusqu'au 24 décembre</>, cta: "Commander", href: MYU_WA + encodeURIComponent("Bonjour MYU ✨ J'aimerais offrir une carte cadeau MYU pour Noël.") },
-  { text: <><b>BB Glow & Aqua Hydro</b> · votre peau prête pour les fêtes</>, cta: "Acheter", href: "/book.html" },
+  { text: <><b>BB Glow & Aqua Hydro</b> · votre peau prête pour les fêtes</>, cta: "Acheter", href: "https://zaleo.app/r/myu" },
   { text: <><b>Offre modèle à 160 €</b> · 2 places seulement en décembre</>, cta: "Je candidate", href: MYU_WA + encodeURIComponent("Bonjour MYU ✨ Je suis intéressée par une place modèle en décembre.") },
 ];
 // Black Friday 2026 : −20 % sur toutes les prestations, du 27 au 30 novembre (affichage jusqu'au 30/11 inclus)
@@ -1167,7 +1167,7 @@ const TARIF_OVERRIDES = {
   soins_led: { href: "/led.html", priceLabel: "40 € par zone" },
   freckles: { href: "/freckles.html" },
   consultation_camouflage: { href: "/camouflage.html", label: "Camouflage des cicatrices", priceLabel: "À partir de 150 € la zone", desc: "Un rendez-vous de 30 minutes d'abord, pour étudier votre cicatrice." },
-  conseil: { book: "/book.html" },
+  conseil: { book: "https://zaleo.app/r/myu" },
 };
 const TARIF_EXTRA = [
   { key: "dermaglow", category: "soins", label: "DermaGlow de MYU", priceLabel: "120 € · environ 1 h", desc: "Hydradermabrasion : peau nettoyée, hydratée et lumineuse. Diagnostic de peau compris.", href: "/soin-visage.html", book: "/soin-visage.html", image: "/assets/myu/soins/dermaglow-de-myu.webp" },
@@ -1210,7 +1210,7 @@ function HomeTarifs() {
           <div className="myu-tarifs-grid">
             {list.map((s) => {
               const more = s.href || "/prestation.html?service=" + encodeURIComponent(s.key);
-              const book = s.book || "/book.html?service=" + encodeURIComponent(s.key);
+              const book = s.book || "https://zaleo.app/r/myu";
               return (
                 <article className="myu-tarif" key={s.key}>
                   <a className="myu-tarif-img" href={more}><img src={s.image || TARIF_IMAGES[s.key] || "/assets/myu/brand/myu-fond-ecran.webp"} alt={s.label} loading="lazy" decoding="async"/></a>
@@ -1245,7 +1245,7 @@ function HomeStep({ onStart, onOpenPrivacy, majorConfirmed, onToggleMajor, onAdm
   const steps = [
     ["01", "Explorez", "Découvrez les prestations, leurs détails et leurs tarifs."],
     ["02", "Préparez", "Complétez votre pré-diagnostic beauté, en quelques minutes."],
-    ["03", "Réservez", "Choisissez votre créneau et confirmez avec l'acompte sécurisé."],
+    ["03", "Réservez", "Choisissez votre créneau en ligne, MYU vous confirme ensuite le rendez-vous."],
   ];
   return (
     <div className="missu-step myu-home">
@@ -1272,7 +1272,7 @@ function HomeStep({ onStart, onOpenPrivacy, majorConfirmed, onToggleMajor, onAdm
           <h1>Révélez votre beauté.<br/><em>À votre manière.</em></h1>
           <p>Maquillage permanent et soins du visage, pensés pour sublimer vos traits et respecter votre singularité.</p>
           <div className="myu-hero-actions">
-            <a href="/book.html" className="myu-primary" style={{ textDecoration: "none" }}>Acheter un soin <ChevronRight size={17}/></a>
+            <a href="https://zaleo.app/r/myu" className="myu-primary" style={{ textDecoration: "none" }}>Acheter un soin <ChevronRight size={17}/></a>
             <button type="button" className="myu-secondary" style={{ background: "none", borderWidth: "0 0 1px", padding: "0 0 5px", fontFamily: FONT_BODY, cursor: "pointer" }} onClick={goStart}>Commencer mon parcours</button>
             <a href="#myu-prestations" className="myu-secondary">Voir les prestations et les prix <span>↓</span></a>
           </div>
