@@ -51,7 +51,7 @@ module.exports = async function handler(req, res) {
     const when = new Intl.DateTimeFormat("fr-FR", { timeZone: "America/Martinique", dateStyle: "short", timeStyle: "short" }).format(new Date(quote.starts_at));
     const c = await sumup("", { method: "POST", body: JSON.stringify({
       checkout_reference: REF(ref), amount: quote.amount, currency: "EUR", merchant_code: merchant,
-      description: `Acompte MYU — ${String(quote.service || "Prestation").slice(0, 80)} — ${when}`,
+      description: `Réservation MYU — ${String(quote.service || "Prestation").slice(0, 80)} — ${when}`,
       valid_until: until, redirect_url: `${ZALEO}/r/myu?acompte=${ref}`, return_url: `${ZALEO}/api/deposit?hook=${ref}`,
       hosted_checkout: { enabled: true },
     }) });
